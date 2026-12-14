@@ -64,8 +64,6 @@ main{flex:1;overflow-y:auto;padding:14px 10px calc(14px + env(safe-area-inset-bo
 footer{font:12px system-ui,sans-serif;color:var(--mute);text-align:center;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){#status{transition:opacity .3s}}
 body.focus #bar,body.focus footer,body.focus #tabs{display:none}
-.only-lyrics,.only-essay{display:none}
-body[data-mode=lyrics] .only-lyrics,body[data-mode=essay] .only-essay{display:block}
 body[data-mode=prose] #ed div,body[data-mode=prose] #ed p{text-indent:1.5em;margin:0;line-height:1.75}
 body[data-mode=poem] #ed,body[data-mode=lyrics] #ed{white-space:pre-wrap;line-height:1.5}
 body[data-mode=poem] #ed div,body[data-mode=poem] #ed p,body[data-mode=lyrics] #ed div,body[data-mode=lyrics] #ed p{margin:0}
@@ -120,6 +118,7 @@ footer{display:flex;justify-content:center;align-items:center;gap:10px}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}}
 .credit{padding:10px 14px;font-size:12px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
 .lab{flex:none;display:flex;align-items:center;gap:2px;height:38px;border:1px solid var(--line);border-radius:8px;padding-left:9px;background:var(--paper);font:700 11px system-ui,sans-serif;letter-spacing:.08em;color:var(--mute)}
+.lab #lang{border:0;background:var(--paper);height:100%;font-weight:600}
 .lab #font,.lab #tfont{border:0;background:var(--paper);height:100%;font-weight:600;width:auto;max-width:150px}
 .lab #mode{border:0;background:var(--paper);height:100%;font-weight:600}
 select option{background:var(--paper);color:var(--ink)}
@@ -202,18 +201,49 @@ main{padding:0 0 calc(10px + env(safe-area-inset-bottom))}
 #bar .lbl{display:none}
 }
 @media(max-width:380px){header b{font-size:12.5px;letter-spacing:.12em}header{gap:7px;padding:8px 9px}}
-#editrow{display:none}
-@media(max-width:600px){
-#editrow{display:flex;padding:4px 8px;background:var(--paper);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}
-#editbtn{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13px}
+#editrow{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--paper);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif;overflow-x:auto;scrollbar-width:none}
+#editrow::-webkit-scrollbar{display:none}
+#studio{display:flex;align-items:center;gap:6px;flex:none}
+#studiotag{flex:none;font:700 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pop);padding:0 6px 0 2px}
+.st{flex:none;height:40px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px system-ui,sans-serif;white-space:nowrap}
+.st:active,.st[aria-pressed=true]{background:var(--pop);border-color:var(--pop);color:#fff}
+#editrow select.st,#moremenu select{height:40px;padding:0 10px}
+body[data-ui]:not([data-ui=en]) #bar select,body[data-ui]:not([data-ui=en]) #moremenu select{width:auto;max-width:176px}
+#moremenu #size,#moremenu #case,#moremenu #exp{width:auto;min-width:76px}
+#editbtn{display:none;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13px;flex:none}
 #editbtn .chev{transition:transform .25s}
 #editbtn[aria-expanded=true]{background:var(--pop);border-color:var(--pop);color:#fff}
 #editbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+#morebtn{flex:none;height:38px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);padding:0 12px;font-size:14px}
+#morebtn[aria-expanded=true]{background:var(--pop);border-color:var(--pop);color:#fff}
+#moremenu{display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;background:var(--paper);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}
+body.more-open #moremenu{display:flex}
+body.focus #editrow,body.focus #moremenu{display:none}
+@media(max-width:600px){
+#editbtn{display:flex}
 #bar{max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;border-bottom:0;transition:max-height .25s ease}
 body.tb-open #bar{max-height:260px;overflow:visible;padding-top:4px;padding-bottom:4px;border-bottom:1px solid var(--line)}
-body.focus #editrow{display:none}
+#moremenu{display:none!important}
+body.tb-open.more-open #moremenu{display:flex!important}
+body.typing #tabs{display:none}
 }
 @media(prefers-reduced-motion:reduce){#bar,#editbtn .chev{transition:none}}
+/* each mode gets its own studio feel */
+body[data-mode=prose] .page{background-image:linear-gradient(rgba(255,176,64,.07),rgba(255,176,64,.07))}
+body[data-mode=poem] .page{background-image:linear-gradient(rgba(150,110,255,.09),rgba(150,110,255,.03))}
+body[data-mode=poem] #title{text-align:center}
+body[data-mode=poem] #ed{line-height:2}
+body[data-mode=lyrics] .page{background-image:linear-gradient(rgba(18,12,58,.95),rgba(18,12,58,.95));border-color:#3a3478}
+body[data-mode=lyrics] #title,body[data-mode=lyrics] #ed{color:#f1efff;caret-color:#ff7aa8}
+body[data-mode=lyrics] #ed:empty:before{color:#a9a4d6}
+body[data-mode=lyrics] #ed .sec{color:#ff7aa8}
+body[data-mode=essay] .page{border-left:4px solid var(--pop)}
+body[data-mode=journal] .page{background-image:linear-gradient(rgba(255,215,140,.10),rgba(255,215,140,.10))}
+body[data-mode=journal] #ed{line-height:32px;background-image:repeating-linear-gradient(transparent 0,transparent 31px,rgba(130,130,200,.2) 31px,rgba(130,130,200,.2) 32px);background-attachment:local}
+body[data-mode=journal] #ed div,body[data-mode=journal] #ed p{margin:0;line-height:32px}
+body[data-mode=journal] #ed .jd{margin:0}
+body[data-mode=script] .page{border-left:1px dashed var(--line)}
+body.tw .page{padding-bottom:45vh}
 body{padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:40}
 @supports (-webkit-touch-callout:none){
@@ -224,10 +254,23 @@ header{padding-top:26px}
 .srow{display:flex;gap:6px}
 .srow button{flex:1;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;height:34px;font-size:13px}
 .snote{font-size:11.5px;color:var(--mute);margin:6px 2px 0}
+.gbar{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin:6px 0}
+.gbar i{display:block;height:100%;background:var(--pop);border-radius:99px}
+.gstat{display:flex;gap:8px;margin:12px 0 4px}
+.gstat div{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:11.5px;color:var(--mute)}
+.gstat b{display:block;font-size:22px;color:var(--ink)}
+.gweek{display:flex;gap:6px;align-items:flex-end;height:96px;margin:6px 0 4px}
+.gweek div{flex:1;text-align:center;font-size:11px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.gweek i{display:block;width:100%;background:var(--line);border-radius:6px 6px 0 0}
+.gweek .today i{background:var(--pop)}
+#count,#saved{cursor:pointer}
 @media print{
 .safe{display:none!important}
 body::before{display:none}
-#editrow,#picker,#thesis,#findbar,#side{display:none!important}
+#editrow,#moremenu,#picker,#thesis,#findbar,#side{display:none!important}
+body .page{background-image:none!important}
+body[data-mode=lyrics] #title,body[data-mode=lyrics] #ed,body[data-mode=lyrics] #ed .sec{color:#000!important}
+body[data-mode=journal] #ed{background-image:none!important}
 #splash{display:none!important}
 :root,:root:not([data-theme=light]),:root[data-theme=dark],:root[data-theme=light]{--paper:#fff;--ink:#000;--mute:#444;--line:#bbb;--bg:#fff;--pop:#444}
 header,#bar,#tabs,footer,#docs{display:none!important}
@@ -253,7 +296,33 @@ main{overflow:visible;padding:0}
   <button id="newdoc">New</button>
 </header>
 <div id="tabs" role="tablist" aria-label="Open pieces"></div>
-<div id="editrow"><button id="editbtn" aria-label="Format" aria-expanded="false" aria-controls="bar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Format</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<div id="editrow">
+  <button id="editbtn" aria-label="Format" aria-expanded="false" aria-controls="bar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Format</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="studio" role="toolbar" aria-label="Studio tools">
+    <span id="studiotag"></span>
+    <button class="st" data-for="prose" data-a="auto" id="auto" aria-pressed="true" aria-label="Auto-correct">Auto</button>
+    <button class="st" data-for="prose" data-ins="sb" aria-label="Scene break">* * *</button>
+    <button class="st" data-for="poem" data-a="center" id="ctr" aria-pressed="false">Center</button>
+    <button class="st" data-for="lyrics" data-sec="Verse">Verse</button>
+    <button class="st" data-for="lyrics" data-sec="Chorus">Chorus</button>
+    <button class="st" data-for="lyrics" data-sec="Bridge">Bridge</button>
+    <select class="st" data-for="lyrics" id="sec" aria-label="Other song sections"><option value="" selected disabled hidden>Other</option><option>Intro</option><option>Pre-Chorus</option><option>Hook</option><option>Interlude</option><option>Outro</option><option>Instrumental Break</option></select>
+    <button class="st" data-for="script" data-line="h">Scene</button>
+    <button class="st" data-for="script" data-line="c">Character</button>
+    <button class="st" data-for="script" data-line="d">Dialogue</button>
+    <select class="st" data-for="script" id="elem" aria-label="Line type"><option value="" selected disabled hidden>Line type</option><option value="h">Scene Heading</option><option value="a">Action</option><option value="c">Character</option><option value="d">Dialogue</option><option value="p">Parenthetical</option><option value="t">Transition</option></select>
+    <button class="st" data-for="essay" data-a="refs">References</button>
+    <button class="st" data-for="essay" data-a="goal" aria-label="Set word goal">Goal</button>
+    <button class="st" data-for="essay" data-a="dbl" id="dbl" aria-pressed="false" aria-label="Double spacing">2&times;</button>
+    <button class="st" data-for="journal" data-a="today">Today</button>
+    <select class="st" data-for="journal" id="mood" aria-label="Mood"><option value="" selected disabled hidden>Mood</option><option value="&#128522;">&#128522; Happy</option><option value="&#128578;">&#128578; Good</option><option value="&#128528;">&#128528; Okay</option><option value="&#128577;">&#128577; Low</option><option value="&#128546;">&#128546; Sad</option></select>
+    <button class="st" data-for="prose essay" data-a="toc">Contents</button>
+    <button class="st" data-for="poem lyrics" data-a="syl">Syllables</button>
+    <button class="st" data-for="journal" data-a="entries">Entries</button>
+    <button class="st" data-for="script" data-a="scenes">Scenes</button>
+    <button class="st" data-for="prose lyrics essay" data-a="snip">Snippets</button>
+  </div>
+</div>
 <div id="bar" role="toolbar" aria-label="Formatting">
   <label class="lab"><span>MODE</span><select id="mode" aria-label="Writing mode">
     <option value="prose">Prose</option>
@@ -263,20 +332,6 @@ main{overflow:visible;padding:0}
     <option value="journal">Journal</option>
     <option value="script">Script</option>
   </select></label>
-  <select data-for="script" id="elem" aria-label="Line type"><option value="" selected disabled hidden>Line type</option><option value="h">Scene Heading</option><option value="a">Action</option><option value="c">Character</option><option value="d">Dialogue</option><option value="p">Parenthetical</option><option value="t">Transition</option></select>
-  <button data-for="script" data-a="scenes">Scenes</button>
-  <button data-for="prose" data-a="auto" id="auto" aria-pressed="true" aria-label="Auto-correct">Auto</button>
-  <button data-for="prose" data-ins="sb" aria-label="Scene break">* * *</button>
-  <button data-for="prose essay" data-a="toc">Contents</button>
-  <button data-for="poem" data-a="center" id="ctr" aria-pressed="false">Center</button>
-  <button data-for="poem lyrics" data-a="syl">Syllables</button>
-  <select data-for="lyrics" id="sec" aria-label="Insert section"><option value="" selected disabled hidden>Section</option><option>Verse</option><option>Pre-Chorus</option><option>Chorus</option><option>Bridge</option><option>Hook</option><option>Outro</option><option>Instrumental Break</option></select>
-  <button data-for="essay" data-a="goal" aria-label="Set word goal">Goal</button>
-  <button data-for="essay" data-a="dbl" id="dbl" aria-pressed="false" aria-label="Double spacing">2&times;</button>
-  <button data-for="essay" data-a="refs">References</button>
-  <button data-for="journal" data-a="today">Today</button>
-  <select data-for="journal" id="mood" aria-label="Mood"><option value="" selected disabled hidden>Mood</option><option value="&#128522;">&#128522; Happy</option><option value="&#128578;">&#128578; Good</option><option value="&#128528;">&#128528; Okay</option><option value="&#128577;">&#128577; Low</option><option value="&#128546;">&#128546; Sad</option></select>
-  <button data-for="journal" data-a="entries">Entries</button>
   <span class="sep"></span>
   <select id="styles" aria-label="Styles">
     <option value="" selected disabled hidden>Styles</option>
@@ -295,6 +350,13 @@ main{overflow:visible;padding:0}
   <button data-c="bold" aria-label="Bold"><b>B</b></button>
   <button data-c="italic" aria-label="Italic"><i>I</i></button>
   <button data-c="underline" aria-label="Underline"><u>U</u></button>
+  <span class="sep"></span>
+  <button data-c="undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button data-c="redo" aria-label="Redo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button data-a="find" aria-label="Find and replace"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button>
+  <button id="morebtn" data-a="more" aria-expanded="false" aria-controls="moremenu" aria-label="More options">More &#9662;</button>
+</div>
+<div id="moremenu">
   <label class="lab"><span>Title</span><select id="tfont" aria-label="Title font (serif)">
     <option value="Gelasio,Georgia,'Iowan Old Style',serif" style="font-family:Gelasio,Georgia,serif">Gelasio</option>
     <option value="Cardo,Georgia,'Iowan Old Style',serif" style="font-family:Cardo,Georgia,serif">Cardo</option>
@@ -326,11 +388,9 @@ main{overflow:visible;padding:0}
     <option value="lo">lowercase</option>
     <option value="cap">Capitalise Each Word</option>
   </select>
-  <span class="sep"></span>
-  <button data-c="undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-  <button data-c="redo" aria-label="Redo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-  <button data-a="find" aria-label="Find and replace"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button>
-  <span class="sep"></span>
+  <button class="st" data-a="tw" id="twbtn" aria-pressed="false">Typewriter</button>
+  <button class="st" data-a="goals">Goals</button>
+  <label class="lab"><span>Language</span><select id="lang" data-u aria-label="Language"><option value="en">English</option><option value="sn">chiShona</option></select></label>
   <select id="exp" aria-label="Export">
     <option value="" selected disabled hidden>Export</option>
     <option value="pdf">PDF (print)</option>
@@ -384,9 +444,48 @@ main{overflow:visible;padding:0}
 <script>
 (async()=>{
 const $=s=>document.querySelector(s), ed=$('#ed'), title=$('#title'), st={set textContent(v){const w=trs(v);$('#status').textContent=w;$('#fstat').textContent=w;$('#dot').className=/Saving/.test(v)?'busy':/Could not/.test(v)?'bad':''},get textContent(){return $('#status').textContent}}, K='afrowriter:doc';
-/* Text helpers. English only: the language system was removed on purpose and will be rebuilt. */
-const trs=s=>s;
-const trf=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
+/* ---------- Language: English and chiShona. Anything without a translation stays in English. ---------- */
+let UI='en';
+const DICT={sn:{"Developed by Last Dulani":"Yakagadzirwa naLast Dulani","Ready":"Ragadzirwa","New":"Idzva","My documents":"Magwaro angu","+ New piece":"+ Chinyorwa chitsva","All":"Zvese","Drafts":"Zvisina kupedziswa","Finished":"Zvakapedziswa","Draft":"Risina kupedziswa","Untitled":"Hapana zita","No pieces yet":"Hapana chati chanyorwa","{mode} · {status} · {n} words · {time}":"{mode} · {status} · mashoko {n} · {time}","What are you writing?":"Uri kunyora chii?","Prose":"Nyaya","Poem":"Nhetembo","Lyrics":"Nziyo","Essay":"Rondedzero","Journal":"Dhayari","Script":"Mutambo","Stories, chapters and long-form writing, laid out like a book page.":"Nyaya, zvitsauko nezvinyorwa zvakareba, zvakarongeka sepeji rebhuku.","Keeps every line break exactly as you type it.":"Inochengetedza mitsetse semanyorero aunoita.","Songs, with Verse, Chorus and Bridge labels.":"Nziyo, dziine zvikamu zve-Verse, Chorus neBridge.","Structured writing with a word goal and double spacing.":"Chinyorwa chine chinangwa chehuwandu hwemashoko uye nzvimbo yakapetwa kaviri pakati pemitsara.","Daily entries with the date added for you, plus a mood tag.":"Zvakanyorwa pazuva zvine zuva racho, pamwe nemanzwiro ako.","Screenplays and stage scripts, with scene headings and dialogue, in Courier.":"Mitsara yemutambo neyechiratidziro, ine misoro yezviitiko nenhaurirano, mumavara eCourier.","Take me to my last document":"Ndiendese kugwaro rangu rekupedzisira","Mode":"Maitiro (Mode)","Format":"Gadzirisa","Styles":"Mhando dzekunyora","Normal text":"Chinyorwa chakajairika","Heading 1":"Musoro 1","Heading 2":"Musoro 2","Heading 3":"Musoro 3","Heading 4":"Musoro 4","List":"Urongwa","Bulleted list":"Urongwa hune zviratidzo","Numbered list":"Urongwa hune manhamba","Export":"Tumira","Contents":"Zviri mukati","Center":"Pakati","Syllables":"Chikamu chezwi","Section":"Chikamu","Verse":"Ndima","Pre-Chorus":"Nhanganyaya yeChorasi","Chorus":"Chorasi","Outro":"Mhedziso","Instrumental Break":"Panozorora vaimbi (Instrumental)","Goal":"Chinangwa","References":"Zvinyorwa zvakashandiswa","Thesis & outline":"Pfungwa guru nemagadzirwo","Pin your thesis and main points here. They stay with this essay but are not part of the text.":"Isa pfungwa dzako huru nemapoinzi pano. Zvinoramba zviri parondedzero iyi asi hazvisi zvimwe zvemashoko endima.","Today":"Nhasi","Mood":"Manzwiro","Happy":"Mufaro","Good":"Zvakanaka","Okay":"Zviri nani","Low":"Zvakadzikira","Sad":"Kusuwa","Entries":"Zvakanyorwa","Line type":"Mhando yemutsetse","Scene Heading":"Musoro weChiitiko","Action":"Chiitiko","Character":"Munhu","Dialogue":"Nhaurirano","Parenthetical":"Zviri mumakomboredzo (Parenthetical)","Transition":"Kuchinja kwechiitiko","Scenes":"Zviitiko","Find":"Tsvaga","Replace with":"Tsiva ne","Next":"Inotevera","Replace":"Tsiva","Start writing here. Everything saves on your device.":"Tanga kunyora pano. Zvese zvinochengetedzwa parunhare/komputa ino.","Saved":"Zvachengetedzwa","Saving...":"Zviri kuchengetedzwa...","Journal entries":"Zvakanyorwa muDiary","No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.":"Hapasati paane misoro. Shandisa Mhando dzekunyora kuwedzera Musoro 1 kusvikira ku4 kuti zvibude pano.","(empty heading)":"(musoro usina chinhu)","No scenes yet. Set a line to Scene Heading, like INT. KITCHEN - DAY.":"Hapasati pave nezviitiko. Isa mutsetse kuMusoro weChiitiko, senge INT. KITCHEN - DAY.","No entries yet. Tap Today to add one.":"Hapasati pave zvakanyorwa. Dzvanya Nhasi kuwedzera chinyorwa.","English":"Chirungu","Shona / Chewa":"chiShona / chiChewa","{n} line":"mutsetse {n}","{n} lines":"mitsetse {n}","Write a few lines and their syllable counts will show here.":"Nyora mitsetse mishoma, huwandu hwezvipandeko huchabuda pano.","Counts are estimates. English uses common spelling rules; Shona and Chewa count vowels.":"Huwandu ifungidziro chete. Chirungu chine mitemo yekuspera; chiShona nechiChewa zvinoverenga zvakandwa (vowels).","Book":"Bhuku","Journal article":"Chinyorwa chemuGwaro","Website":"Dande Mutande (Website)","Author(s): Surname, I.; Surname, I.":"Muimbi/Munyori: Zita Remhuri, I.; Zita Remhuri, I.","Year":"Gore","Title":"Musoro","Publisher, journal or website name":"Mutsikisi, gwaro kana zita reDande Mutande","Volume(issue), pages (articles)":"Vhoriyumu(Nyaya), maseji (zvinyorwa)","Link (websites)":"Link (mawebsite)","Add source":"Wedzera kwakabva mashoko","Your sources":"Kwakabva mashoko ako","No sources yet.":"Hapasati pave nekwakabva mashoko.","Cite":"Nanga kwakabva mashoko (Cite)","Insert reference list at cursor":"Isa urongwa hwekwakabva mashoko pane cursor","Could not save: storage full or blocked":"Yakundikana kuchengeta: ndawo yazara kana kuvharwa","Word file ready":"Gwaro reWord ragadzirwa","Select some text first":"Tanga wasarudza zvimwe zvinyorwa","Not found":"Hazvisati zvawanikwa","{n} replaced":"{n} zvatsiviwa","Add an author and a title":"Wedzera munyori nemusoro","Word goal (0 to clear)":"Chinangwa chemashoko (0 kubvisa)","Rename this piece":"Shandura zita rechinyorwa ichi","Delete \"{title}\" from this device? This cannot be undone.":"Bvisa \"{title}\" pafoni/komputa ino? Izvi hazvigoni kudzorerwa kumashure.","{n} word":"shoko {n}","{n} words":"mashoko {n}","{n} / {goal} words":"mashoko {n} / {goal}","{n} words · {c} chars · {m} min read · {s} words/sentence":"mashoko {n} · mavara {c} · maminitsi {m} ekuverenga · mashoko {s}/pamutsetse","~{n} page · {w} words":"~peji {n} · mashoko {w}","~{n} pages · {w} words":"~mapeji {n} · mashoko {w}","just now":"iye zvino","{n} min ago":"maminitsi {n} akapfuura","{n} h ago":"maawa {n} akapfuura","{n} day ago":"zuva {n} rakapfuura","{n} days ago":"mazuva {n} akapfuura","Available at:":"Inowanikwa pa:","Accessed:":"Zvawanikwa pazuva ra:","n.d.":"n.d. (pausina zuva)","and":"uye","Anon":"Zvisina zita","Welcome":"Mauya / Titambire","Documents":"Magwaro","New piece":"Chinyorwa chitsva","Switch to dark mode":"Shandura kuenda ku-Dark Mode","Switch to light mode":"Shandura kuenda ku-Light Mode","Focus view":"Vanza","Open pieces":"Zvinyorwa zvakavhurwa","Formatting":"Kugadzirisa zvoga","Writing mode":"Manyorerwo","Auto-correct":"Kugadzirisa zvoga","Scene break":"Kumbomira kwechitiko","Insert section":"Isa chikamu","Set word goal":"Isa chinangwa chemashoko","Double spacing":"Mikaha miviri yekunyora","Text size":"Saizi yemavara","Change case":"Shandura mavara","Undo":"Dzorera shure","Redo":"Ita zvakare","Find and replace":"Tsvaga nekutsiva","Close":"Vhara","Draft. Tap to mark as finished":"Chisina kupedziswa. Dzvanya kuratidza kuti chakapedziswa","Finished. Tap to mark as draft":"Chakapedziswa. Dzvanya kuratidza sechisina kupedziswa","Rename":"Ipa rimwe zita","Delete":"Bvisa","Close tab":"Vhara tebhu","Remove":"Bvisa","AfroWriter logo":"Rogo yeAfroWriter","Hi, welcome to AfroWriter.":"Mhoro, AfroWriter inokuchingamidza.","Which language do you prefer?":"Unofarira mutauro upi?","A free, offline writing app.":"App yemahara, inoshanda pasina indaneti."}};
+function trs(s){
+  if(UI==='en'||typeof s!=='string'||!s)return s;const d=DICT[UI];if(!d)return s;
+  if(d[s]!=null)return d[s];
+  const m=s.match(/^([\p{Extended_Pictographic}\uFE0F\s]+)(.+)$/u);if(m&&d[m[2]]!=null)return m[1]+d[m[2]];
+  const c=s[0]+s.slice(1).toLowerCase();if(c!==s&&d[c]!=null)return d[c];
+  return s
+}
+const trf=(s,v)=>trs(s).replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
+const ATTRS=['placeholder','aria-label','title','alt','data-ph'],ORIG=new WeakMap();
+function trEl(el){
+  if(!el||el.nodeType!==1||/^(SCRIPT|STYLE|SVG|PATH|CIRCLE)$/i.test(el.tagName))return;
+  const isEd=el===ed;if((!isEd&&el.closest('#ed'))||el.closest('[data-u]'))return;
+  let o=ORIG.get(el);if(!o){o={a:{},ao:{},tx:null,out:null};ORIG.set(el,o)}
+  for(const a of ATTRS){
+    const cur=el.getAttribute(a);if(cur==null)continue;
+    const base=(o.ao[a]!==undefined&&cur===o.ao[a])?o.a[a]:cur;o.a[a]=base;
+    const out=trs(base);o.ao[a]=out;if(cur!==out)el.setAttribute(a,out)
+  }
+  const k=el.childNodes;
+  if(!isEd&&el.tagName!=='TEXTAREA'&&k.length===1&&k[0].nodeType===3&&k[0].nodeValue.trim()){
+    const cur=k[0].nodeValue,base=(o.out!=null&&cur===o.out)?o.tx:cur;o.tx=base;
+    const m=base.match(/^(\s*)([\s\S]*?)(\s*)$/),out=m[1]+trs(m[2])+m[3];o.out=out;if(cur!==out)k[0].nodeValue=out
+  }
+}
+let obs=null;
+function startObs(){
+  if(obs)return;
+  obs=new MutationObserver(ms=>{for(const m of ms){
+    const n=m.target;if(n.nodeType!==1||n===ed||ed.contains(n))continue;
+    trEl(n);if(m.type==='childList')m.addedNodes.forEach(a=>{if(a.nodeType===1){trEl(a);a.querySelectorAll('*').forEach(trEl)}})
+  }});
+  obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:ATTRS})
+}
+function setUI(code){
+  UI=code;document.body.dataset.ui=code;
+  trEl(ed);document.querySelectorAll('body *').forEach(trEl);
+  if(code!=='en')startObs();
+  renderTabs();paintState();words();
+}
 
 let t,mode='prose',goal=0,dstate='draft',refs=[];
 function words(){
@@ -400,6 +499,9 @@ const LK='afrowriter:library',uid=()=>'d'+Date.now().toString(36)+Math.random().
 let lib={cur:null,docs:{}};
 
 /* ---------- Storage: an on-device database (IndexedDB). Nothing leaves this device. ---------- */
+const stats={days:{},goal:500},lastWC={};let statsDirty=false,session=0;
+function wordsIn(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').split(/\s+/).filter(Boolean).length}
+function trackWords(id,s){const n=wordsIn(s),p=lastWC[id];lastWC[id]=n;if(p==null)return;const d=n-p;if(d>0&&d<=400){const k=iso(new Date());stats.days[k]=(stats.days[k]||0)+d;session+=d;statsDirty=true}}
 let idb=null,useLS=false,flushing=false,again=false,pending=Promise.resolve(),metaFp='';
 const persisted={},lastSnap={},opened=new Set();
 const fp=d=>[d.at,d.t,d.m,d.g,d.s,d.o,JSON.stringify(d.r||[]),d.sc,d.c].join('|');
@@ -428,14 +530,15 @@ async function bootStore(){
       if(old&&old.docs){lib=old;Object.keys(lib.docs).forEach(id=>{lib.docs[id].id=id})}   /* bring across what older versions saved */
     }
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    {const sv=await idbGet('meta','stats');if(sv){stats.days=sv.days||{};stats.goal=sv.goal||500}}
     purgeTrash();
   }catch(e){
     useLS=true;
-    try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.docs)lib=l}catch(_){}
+    try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.docs)lib=l;const sv=JSON.parse(localStorage.getItem('afrowriter:stats')||'null');if(sv){stats.days=sv.days||{};stats.goal=sv.goal||500}}catch(_){}
   }
 }
 function flush(){
-  if(useLS){try{localStorage.setItem(LK,JSON.stringify(lib));bufClear();return Promise.resolve()}catch(e){return Promise.reject(e)}}
+  if(useLS){try{localStorage.setItem(LK,JSON.stringify(lib));localStorage.setItem('afrowriter:stats',JSON.stringify(stats));statsDirty=false;bufClear();return Promise.resolve()}catch(e){return Promise.reject(e)}}
   if(flushing){again=true;return pending}
   flushing=true;
   pending=(async()=>{
@@ -445,8 +548,9 @@ function flush(){
         for(const id of Object.keys(lib.docs)){const d=lib.docs[id];d.id=id;const f=fp(d);if(persisted[id]!==f)puts.push([id,d,f])}
         for(const id of Object.keys(persisted))if(!lib.docs[id])dels.push(id);
         const mf=(lib.cur||'')+'|'+(lib.open||[]).join(',');
-        if(puts.length||dels.length||mf!==metaFp){
-          await idbRun(['docs','meta'],x=>{const ds=x.objectStore('docs');puts.forEach(([id,d])=>ds.put(d));dels.forEach(id=>ds.delete(id));x.objectStore('meta').put({k:'state',cur:lib.cur,open:lib.open})});
+        if(puts.length||dels.length||mf!==metaFp||statsDirty){
+          const sd=statsDirty;statsDirty=false;
+          try{await idbRun(['docs','meta'],x=>{const ds=x.objectStore('docs');puts.forEach(([id,d])=>ds.put(d));dels.forEach(id=>ds.delete(id));x.objectStore('meta').put({k:'state',cur:lib.cur,open:lib.open});if(sd)x.objectStore('meta').put({k:'stats',days:stats.days,goal:stats.goal})})}catch(e){if(sd)statsDirty=true;throw e}
           puts.forEach(([id,,f])=>{persisted[id]=f});dels.forEach(id=>{delete persisted[id]});metaFp=mf;
         }
       }while(again);
@@ -456,15 +560,15 @@ function flush(){
   return pending;
 }
 /* last-moment copy, so a killed app can still recover what you just typed */
-function bufWrite(){try{const d=lib.docs[lib.cur];if(!d)return;localStorage.setItem('afrowriter:buf',JSON.stringify({id:lib.cur,at:d.at,t:d.t,h:d.h,m:d.m,g:d.g,s:d.s,r:d.r,o:d.o}))}catch(e){}}
+function bufWrite(){try{const d=lib.docs[lib.cur];if(!d)return;const s=JSON.stringify({id:lib.cur,at:d.at,t:d.t,h:d.h,m:d.m,g:d.g,s:d.s,r:d.r,o:d.o});if(s.length>900000){bufClear();return}localStorage.setItem('afrowriter:buf',s)}catch(e){bufClear()}}
 function bufClear(){try{localStorage.removeItem('afrowriter:buf')}catch(e){}}
 /* ---------- Recovery: earlier versions and recently deleted pieces ---------- */
 const snapsFor=id=>idbReq(idb.transaction('snaps').objectStore('snaps').index('byDoc').getAll(IDBKeyRange.only(id)));
-async function snapDoc(d,why,id){
+async function snapDoc(d,why,id,extra){
   if(useLS||!idb||!d)return;
-  const rec={id:id||d.id||lib.cur,at:Date.now(),t:d.t,h:d.h,m:d.m,g:d.g,s:d.s,r:d.r,o:d.o,why:why};
+  const rec=Object.assign({id:id||d.id||lib.cur,at:Date.now(),t:d.t,h:d.h,m:d.m,g:d.g,s:d.s,r:d.r,o:d.o,why:why},extra||{});
   await idbRun(['snaps'],x=>x.objectStore('snaps').add(rec));
-  const all=(await snapsFor(rec.id)).sort((a,b)=>b.at-a.at),drop=all.slice(12);
+  const all=(await snapsFor(rec.id)).filter(v=>!v.pinned).sort((a,b)=>b.at-a.at),drop=all.slice(12);
   if(drop.length)await idbRun(['snaps'],x=>drop.forEach(v=>x.objectStore('snaps').delete(v.sid)));
 }
 function autoSnap(id){const now=Date.now();if(now-(lastSnap[id]||0)<120000)return;lastSnap[id]=now;const d=lib.docs[id];if(d&&(d.h||'').length>20)snapDoc(d,'auto',id).catch(()=>{})}
@@ -475,17 +579,17 @@ function getCaret(){const s=getSelection();if(!s.rangeCount||!ed.contains(s.anch
 function setCaret(off){const w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let n,acc=0;while((n=w.nextNode())){const l=n.nodeValue.length;if(acc+l>=off){const r=document.createRange();r.setStart(n,off-acc);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);return}acc+=l}}
 function restoreView(d){requestAnimationFrame(()=>{$('main').scrollTop=(d&&d.sc)||0;if(d&&d.c)setCaret(d.c)})}
 const dkey=x=>[x.t,x.h,x.m,x.g,x.s,JSON.stringify(x.r||[]),x.o||''].join('\u0001');
-function snap(){const o={t:title.value,h:ed.innerHTML,m:mode,g:goal,s:dstate,r:refs,o:$('#thesisbox').value,sc:$('main').scrollTop},c=getCaret();if(c!=null)o.c=c;return o}
+function snap(){const o={t:title.value,h:cleanHtml(ed.innerHTML),m:mode,g:goal,s:dstate,r:refs,o:$('#thesisbox').value,sc:$('main').scrollTop},c=getCaret();if(c!=null)o.c=c;return o}
 function save(){
   try{
     const s=snap(),o=lib.docs[lib.cur];
-    if(o){const same=dkey(o)===dkey(s);lib.docs[lib.cur]=Object.assign({},o,s,{id:lib.cur,at:same?o.at:Date.now()});if(!same)autoSnap(lib.cur)}
+    if(o){const same=dkey(o)===dkey(s);lib.docs[lib.cur]=Object.assign({},o,s,{id:lib.cur,at:same?o.at:Date.now()});if(!same){autoSnap(lib.cur);trackWords(lib.cur,lib.docs[lib.cur].h)}}
     bufWrite();
     flush().then(()=>{st.textContent='Saved'}).catch(()=>{st.textContent='Could not save: storage full or blocked'});
   }catch(e){st.textContent='Could not save: storage full or blocked'}
 }
 function blank(m){return{t:'',h:'',m:m||'prose',g:0,s:'draft',r:[],o:'',at:Date.now()}}
-function loadDoc(id){const d=lib.docs[id];lib.cur=id;title.value=d.t||'';ed.innerHTML=d.h||'';mode=d.m||'prose';goal=d.g||0;dstate=d.s||'draft';refs=d.r||[];$('#thesisbox').value=d.o||'';$('#thesis').open=!!d.o}
+function loadDoc(id){const d=lib.docs[id];lib.cur=id;lastWC[id]=wordsIn(d.h);title.value=d.t||'';ed.innerHTML=d.h||'';mode=d.m||'prose';goal=d.g||0;dstate=d.s||'draft';refs=d.r||[];$('#thesisbox').value=d.o||'';$('#thesis').open=!!d.o}
 function queue(){st.textContent='Saving...';words();updTab();clearTimeout(t);t=setTimeout(save,600)}
 await bootStore();
 let recovered=false;
@@ -506,19 +610,24 @@ ed.addEventListener('input',queue);title.addEventListener('input',queue);
 ed.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(t);save()}});
 addEventListener('pagehide',()=>{clearTimeout(t);save()});
-$('#bar').addEventListener('mousedown',e=>{if(e.target.tagName!=='SELECT')e.preventDefault()});
-$('#bar').addEventListener('click',e=>{
+document.addEventListener('mousedown',e=>{if(e.target.closest('#bar,#editrow,#moremenu')&&!/^(SELECT|OPTION|INPUT)$/.test(e.target.tagName))e.preventDefault()});
+document.addEventListener('click',e=>{if(!e.target.closest('#bar,#editrow,#moremenu'))return;
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset.a;
+  if(a==='more'){setMore(!document.body.classList.contains('more-open'));return}
+  if(a==='tw'){P.tw=!P.tw;apply();if(P.tw)typewriterScroll();return}
+  if(a==='goals'||a==='snip'){setMore(false);openSide(a);return}
+  if(b.dataset.sec){insertSection(b.dataset.sec);return}
+  if(b.dataset.line){setLine(b.dataset.line);return}
   if(a==='auto'){P.auto=!P.auto;apply();return}
   if(a==='center'){P.center=!P.center;apply();return}
   if(a==='toc'||a==='syl'||a==='refs'||a==='entries'||a==='scenes'){openSide(a);return}
   if(a==='today'){insertToday();queue();return}
   if(a==='find'){$('#findbar').hidden=false;$('#fq').focus();return}
   if(b.dataset.ins==='sb'){ed.focus();document.execCommand('insertHTML',false,'<div class="sb">* * *</div><div><br></div>');queue();return}
-  if(b.dataset.l){ed.focus();document.execCommand('insertHTML',false,'<div class="sec">'+b.dataset.l+'</div><div><br></div>');queue();return}
   if(b.dataset.a==='goal'){const v=prompt(trs('Word goal (0 to clear)'),goal||'500');if(v!==null){goal=Math.max(0,parseInt(v)||0);words();queue()}return}
   if(b.dataset.a==='dbl'){P.dbl=!P.dbl;apply();return}
+  if(!b.dataset.c)return;
   ed.focus();document.execCommand(b.dataset.c,false,b.dataset.v||null);queue();
 });
 function openDoc(id){clearTimeout(t);save();rng=null;loadDoc(id);openSnap(id);const vw={sc:lib.docs[id].sc,c:lib.docs[id].c};if(!lib.open.includes(id))lib.open.push(id);setMode(mode,true);words();save();renderTabs();paintState();scrollTo(0,0);restoreView(vw)}
@@ -526,7 +635,7 @@ function newPiece(){closeDocs();$('#lastcard').hidden=true;$('#pktitle').textCon
 function makePiece(m){
   clearTimeout(t);save();
   const c=lib.docs[lib.cur];
-  if(c&&!c.t&&!ed.innerText.trim())setMode(m);
+  if(c&&!c.t&&!ed.innerText.trim()){goal=0;refs=[];dstate='draft';$('#thesisbox').value='';$('#thesis').open=false;paintState();setMode(m)}
   else{const id=uid();lib.docs[id]=blank(m);openDoc(id)}
   if(m==='journal'&&!ed.innerText.trim())insertToday();
   if(m==='script')seedScript();
@@ -539,13 +648,13 @@ const wcount=x=>(x||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').split(/\s
 function ago(ts){const m=Math.floor((Date.now()-ts)/6e4);if(m<1)return trs('just now');if(m<60)return trf('{n} min ago',{n:m});const h=Math.floor(m/60);if(h<24)return trf('{n} h ago',{n:h});const d=Math.floor(h/24);return trf(d===1?'{n} day ago':'{n} days ago',{n:d})}
 function renderDocs(){
   const items=Object.entries(lib.docs).filter(([,d])=>dfilter==='all'||(d.s||'draft')===dfilter).sort((a,b)=>b[1].at-a[1].at);
-  $('#dlist').innerHTML=items.map(([id,d])=>'<div class="row'+(id===lib.cur?' cur':'')+'" data-id="'+id+'"><button class="info" data-o="1"><span class="n">'+esc(d.t||trs('Untitled'))+'</span><span class="s">'+esc(trf('{mode} \u00b7 {status} \u00b7 {n} words \u00b7 {time}',{mode:trs(d.m[0].toUpperCase()+d.m.slice(1)),status:trs(d.s==='final'?'Finished':'Draft'),n:wcount(d.h),time:ago(d.at)}))+'</span></button><button class="ib" data-r="1" aria-label="Rename">'+IC.pen+'</button><button class="ib" data-x="1" aria-label="Delete">'+IC.del+'</button></div>').join('')||'<div class="empty">No pieces yet</div>';
+  $('#dlist').innerHTML=items.map(([id,d])=>'<div class="row'+(id===lib.cur?' cur':'')+'" data-id="'+id+'"><button class="info" data-o="1"><span data-u class="n">'+esc(d.t||trs('Untitled'))+'</span><span class="s">'+esc(trf('{mode} \u00b7 {status} \u00b7 {n} words \u00b7 {time}',{mode:trs(d.m[0].toUpperCase()+d.m.slice(1)),status:trs(d.s==='final'?'Finished':'Draft'),n:wcount(d.h),time:ago(d.at)}))+'</span></button><button class="ib" data-r="1" aria-label="Rename">'+IC.pen+'</button><button class="ib" data-x="1" aria-label="Delete">'+IC.del+'</button></div>').join('')||'<div class="empty">No pieces yet</div>';
 }
 let dfilter='all';
 function updTab(){const l=document.querySelector('#tabs .on .tl');if(l)l.textContent=title.value.trim()||trs('Untitled')}
 function renderTabs(){
   const bar=$('#tabs');
-  bar.innerHTML=lib.open.map(id=>{const d=lib.docs[id],on=id===lib.cur,n=on?title.value.trim():(d.t||'');return '<div class="tab'+(on?' on':'')+'" data-id="'+id+'" role="tab" aria-selected="'+on+'"><button class="tl">'+esc(n||trs('Untitled'))+'</button><button class="tx" aria-label="Close tab">&times;</button></div>'}).join('')+'<button id="tplus" aria-label="New piece">+</button>';
+  bar.innerHTML=lib.open.map(id=>{const d=lib.docs[id],on=id===lib.cur,n=on?title.value.trim():(d.t||'');return '<div class="tab'+(on?' on':'')+'" data-id="'+id+'" role="tab" aria-selected="'+on+'"><button data-u class="tl">'+esc(n||trs('Untitled'))+'</button><button class="tx" aria-label="Close tab">&times;</button></div>'}).join('')+'<button id="tplus" aria-label="New piece">+</button>';
   const on=bar.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 function closeTab(id){
@@ -567,7 +676,6 @@ function openDocs(){clearTimeout(t);save();renderDocs();bkInfo();$('#docs').hidd
 function closeDocs(){$('#docs').hidden=true}
 $('#docsbtn').onclick=openDocs;$('#dclose').onclick=closeDocs;$('#dnew').onclick=newPiece;
 $('#docs').addEventListener('click',e=>{if(e.target.id==='docs')closeDocs()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDocs();$('#picker').hidden=true}});
 $('#dlist').addEventListener('click',e=>{
   const row=e.target.closest('.row');if(!row)return;const id=row.dataset.id,d=lib.docs[id];
   if(e.target.closest('[data-r]')){const v=prompt(trs('Rename this piece'),d.t||'');if(v!==null){d.t=v.trim();if(id===lib.cur)title.value=d.t;save();renderDocs();renderTabs()}return}
@@ -588,7 +696,7 @@ $('#styles').addEventListener('change',e=>{
   document.execCommand('formatBlock',false,sel.value);sel.selectedIndex=0;queue();
 });
 const PK='afrowriter:prefs',fs=$('#font'),tfs=$('#tfont');
-let P={f:fs.value,tf:tfs.value,s:17,auto:true,lang:'en',cs:'apa'};
+let P={f:fs.value,tf:tfs.value,ui:'en',s:17,auto:true,lang:'en',cs:'apa'};
 try{P=Object.assign(P,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
 if(![...fs.options].some(o=>o.value===P.f))P.f=fs.options[0].value;
 if(![...tfs.options].some(o=>o.value===P.tf))P.tf=tfs.options[0].value;
@@ -597,7 +705,7 @@ function apply(){
   if([...fs.options].some(o=>o.value===P.f))fs.value=P.f;
   if([...tfs.options].some(o=>o.value===P.tf))tfs.value=P.tf;
   if(P.theme)document.documentElement.dataset.theme=P.theme;
-  document.body.classList.toggle('dbl',!!P.dbl);document.body.classList.toggle('pc',!!P.center);$('#auto').setAttribute('aria-pressed',!!P.auto);$('#ctr').setAttribute('aria-pressed',!!P.center);const db=$('#dbl');if(db)db.setAttribute('aria-pressed',!!P.dbl);
+  document.body.classList.toggle('dbl',!!P.dbl);document.body.classList.toggle('pc',!!P.center);{const lg=$('#lang');if(lg)lg.value=P.ui||'en'}document.body.classList.toggle('tw',!!P.tw);{const tb=$('#twbtn');if(tb)tb.setAttribute('aria-pressed',!!P.tw)}$('#auto').setAttribute('aria-pressed',!!P.auto);$('#ctr').setAttribute('aria-pressed',!!P.center);const db=$('#dbl');if(db)db.setAttribute('aria-pressed',!!P.dbl);
   if(typeof paintTheme==='function')paintTheme();
   const sz=$('#size');
   if(![...sz.options].some(o=>+o.value===P.s)){const o=new Option(P.s,P.s);const nx=[...sz.options].find(x=>+x.value>P.s);sz.add(o,nx||null)}
@@ -611,9 +719,10 @@ function paintTheme(){const d=isDark();tb.innerHTML=d?ICON.sun:ICON.moon;tb.setA
 tb.addEventListener('click',()=>{P.theme=isDark()?'light':'dark';apply()});
 fs.addEventListener('change',()=>{P.f=fs.value;apply()});
 tfs.addEventListener('change',()=>{P.tf=tfs.value;apply()});
+$('#lang').addEventListener('change',e=>{P.ui=e.target.value;apply();setUI(P.ui)});
 apply();
 function seedScript(){if(ed.innerText.trim()||ed.querySelector('[class^=s-]'))return;ed.innerHTML='<div class="s-h"><br></div>';const d=ed.firstChild,r=document.createRange();r.setStart(d,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r)}
-function setMode(m,init){mode=m;document.body.dataset.mode=m;$('#mode').value=m;words();if(m==='journal'&&!init&&!ed.innerText.trim())insertToday();if(m==='script'&&!init)seedScript();if(!init)queue()}
+function setMode(m,init){mode=m;document.body.dataset.mode=m;$('#mode').value=m;$('#studiotag').textContent={prose:'Manuscript',poem:'Verse',lyrics:'Songwriter',essay:'Study',journal:'Notebook',script:'Screenplay'}[m]||'';words();if(m==='journal'&&!init&&!ed.innerText.trim())insertToday();if(m==='script'&&!init)seedScript();if(!init)queue()}
 $('#mode').addEventListener('change',e=>setMode(e.target.value));
 $('#focus').addEventListener('click',e=>{const on=document.body.classList.toggle('focus');e.currentTarget.setAttribute('aria-pressed',on)});
 setMode(mode,true);renderTabs();paintState();
@@ -685,15 +794,18 @@ function buildDocx(root,ttl,md,dbl,fam,tfam){
   });
   flush();
   const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const pnTag=md==='script'?'hdr':'ftr',pnRef=md==='script'?'<w:headerReference w:type="default" r:id="rId3"/>':'<w:footerReference w:type="default" r:id="rId3"/>';
+  const pnXml=H+'<w:'+pnTag+' '+W+'><w:p><w:pPr><w:jc w:val="'+(md==='script'?'right':'center')+'"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'+(md==='script'?'<w:r><w:t>.</w:t></w:r>':'')+'</w:p></w:'+pnTag+'>';
   const ALT={Outfit:['Calibri','swiss'],'Plus Jakarta Sans':['Calibri','swiss'],Gelasio:['Georgia','roman'],Cardo:['Palatino Linotype','roman'],'Crimson Text':['Garamond','roman']};
   const ft=[fam,tfam].filter((x,i,a)=>x&&a.indexOf(x)===i).map(n=>{const a=ALT[n];return a?'<w:font w:name="'+XE(n)+'"><w:altName w:val="'+a[0]+'"/><w:family w:val="'+a[1]+'"/></w:font>':''}).join('');
   return zip([
-    {name:'[Content_Types].xml',data:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/></Types>'},
+    {name:'[Content_Types].xml',data:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/><Override PartName="/word/'+(md==='script'?'header1':'footer1')+'.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.'+(md==='script'?'header':'footer')+'+xml"/></Types>'},
     {name:'_rels/.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
-    {name:'word/_rels/document.xml.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/></Relationships>'},
+    {name:'word/_rels/document.xml.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/'+(md==='script'?'header':'footer')+'" Target="'+(md==='script'?'header1':'footer1')+'.xml"/></Relationships>'},
     {name:'word/styles.xml',data:H+'<w:styles '+W+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="'+XE(fam)+'" w:hAnsi="'+XE(fam)+'" w:cs="'+XE(fam)+'"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>'},
+    {name:'word/'+(md==='script'?'header1':'footer1')+'.xml',data:pnXml},
     {name:'word/fontTable.xml',data:H+'<w:fonts '+W+'>'+ft+'</w:fonts>'},
-    {name:'word/document.xml',data:H+'<w:document '+W+'><w:body>'+out.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>'}
+    {name:'word/document.xml',data:H+'<w:document '+W+' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+out.join('')+'<w:sectPr>'+pnRef+'<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>'}
   ]);
 }
 
@@ -733,7 +845,7 @@ function lastDoc(){
   return ids.includes(lib.cur)?lib.cur:ids.sort((a,b)=>lib.docs[b].at-lib.docs[a].at)[0]
 }
 function showLaunch(){
-  $('#pktitle').innerHTML='Hi, welcome to AfroWriter.<span>What are you writing today?</span>';
+  $('#pktitle').innerHTML=esc(trs('Hi, welcome to AfroWriter.'))+'<span>'+esc(trs('What are you writing today?'))+'</span>';
   const id=lastDoc(),lc=$('#lastcard');lc.hidden=!id;
   if(id){const d=lib.docs[id];$('#lastinfo').textContent=trf('{title} \u00b7 {mode} \u00b7 {time}',{title:d.t.trim()||trs('Untitled'),mode:trs(d.m[0].toUpperCase()+d.m.slice(1)),time:ago(d.at)})}
   $('#picker').hidden=false;
@@ -767,7 +879,8 @@ $('#case').addEventListener('change',e=>{const s=e.target,kind=s.value;s.selecte
   queue();
 });
 const ebtn=$('#editbtn');
-function setBar(o){document.body.classList.toggle('tb-open',o);ebtn.setAttribute('aria-expanded',o)}
+function setBar(o){document.body.classList.toggle('tb-open',o);ebtn.setAttribute('aria-expanded',o);if(!o)setMore(false)}
+function setMore(o){document.body.classList.toggle('more-open',o);$('#morebtn').setAttribute('aria-expanded',o)}
 ebtn.addEventListener('mousedown',e=>e.preventDefault());
 ebtn.onclick=()=>setBar(!document.body.classList.contains('tb-open'));
 const TYPING=new Set(['insertText','insertCompositionText','insertLineBreak','insertParagraph','insertFromPaste','deleteContentBackward','deleteContentForward','deleteWordBackward']);
@@ -791,8 +904,8 @@ $('#mood').addEventListener('change',e=>{const s=e.target,v=s.value;s.selectedIn
   if(!jd)jd=insertToday();
   jd.querySelectorAll('.mood').forEach(m=>m.remove());
   const m=document.createElement('span');m.className='mood';m.textContent=' '+v;jd.append(m);queue()});
-$('#sec').addEventListener('change',e=>{const s=e.target,v=s.value;s.selectedIndex=0;restoreSel();
-  document.execCommand('insertHTML',false,'<div class="sec">'+esc(trs(v))+'</div><div><br></div>');queue()});
+function insertSection(v){restoreSel();document.execCommand('insertHTML',false,'<div class="sec">'+esc(trs(v))+'</div><div><br></div>');queue()}
+$('#sec').addEventListener('change',e=>{const v=e.target.value;e.target.selectedIndex=0;insertSection(v)});
 $('#thesisbox').addEventListener('input',queue);
 
 /* ---------- Typing helpers: auto-correct, and clean new lines after labels ---------- */
@@ -832,11 +945,12 @@ function curBlock(){
   if(n&&n.nodeType===3){const d=document.createElement('div');n.replaceWith(d);d.append(n);return d}
   return n
 }
-$('#elem').addEventListener('change',e=>{
+function setLine(v){
   restoreSel();let b=curBlock();
   if(!b){ed.innerHTML='<div><br></div>';b=ed.firstChild;const r=document.createRange();r.setStart(b,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r)}
-  b.className='s-'+e.target.value;queue();
-});
+  b.className='s-'+v;$('#elem').value=v;queue();
+}
+$('#elem').addEventListener('change',e=>setLine(e.target.value));
 document.addEventListener('selectionchange',()=>{
   if(mode!=='script')return;const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return;
   let n=s.anchorNode;while(n&&n.parentNode!==ed)n=n.parentNode;
@@ -934,13 +1048,22 @@ const when=ts=>new Date(ts).toLocaleString([],{day:'numeric',month:'short',hour:
 async function renderRecover(body){
   body.innerHTML='<div class="note">Looking for earlier versions...</div>';
   if(useLS||!idb){body.innerHTML='<div class="note">Recovery needs the on-device database, which this browser is not allowing.</div>';return}
+  const plain=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+  const cur=wordsIn(lib.docs[lib.cur]&&lib.docs[lib.cur].h);
   const snaps=(await snapsFor(lib.cur)).sort((a,b)=>b.at-a.at),trash=(await idbAll('trash')).sort((a,b)=>b.deletedAt-a.deletedAt);
-  body.innerHTML='<div class="sh">Earlier versions of this piece</div>'+
-    (snaps.length?snaps.map(s=>'<div class="rr"><span>'+esc(when(s.at))+' \u00b7 '+wcount(s.h)+' words</span><button data-rv="'+s.sid+'">Restore</button></div>').join(''):'<div class="note">None yet. They are saved automatically as you write.</div>')+
+  body.innerHTML='<div class="note" style="margin:0 0 8px">Your writing is saved on this device every few seconds. Earlier versions are kept automatically, and deleted pieces for 30 days.</div>'+
+    '<button class="rb ghost" id="vsave">Save a version now</button>'+
+    '<div class="sh">Earlier versions of this piece</div>'+
+    (snaps.length?snaps.map(s=>{const w=wordsIn(s.h),dl=w-cur;return '<div class="rr"><span>'+(s.name?'<b>'+esc(s.name)+'</b> \u00b7 ':'')+esc(when(s.at))+' \u00b7 '+w+' words'+(dl?' ('+(dl>0?'+':'')+dl+' vs now)':'')+'<br><small>'+esc(plain(s.h).slice(0,70)||'(empty)')+'</small></span><button data-rv="'+s.sid+'">Restore</button>'+(s.pinned?'<button data-vx="'+s.sid+'" aria-label="Remove">&times;</button>':'')+'</div>'}).join(''):'<div class="note">None yet. They are saved automatically as you write.</div>')+
     '<div class="sh">Recently deleted</div>'+
     (trash.length?trash.map(x=>'<div class="rr"><span>'+esc(x.doc.t||'Untitled')+' \u00b7 deleted '+esc(ago(x.deletedAt))+'</span><button data-rt="'+x.sid+'">Bring back</button></div>').join(''):'<div class="note">Nothing deleted recently. Deleted pieces are kept for 30 days.</div>');
   body.onclick=async e=>{
-    const rv=e.target.closest('[data-rv]'),rt=e.target.closest('[data-rt]');
+    const rv=e.target.closest('[data-rv]'),rt=e.target.closest('[data-rt]'),vx=e.target.closest('[data-vx]');
+    if(e.target.id==='vsave'){
+      const nm=prompt('Name this version (for example: Before the rewrite)','');if(nm===null)return;
+      save();await snapDoc(lib.docs[lib.cur],'named',lib.cur,{name:nm.trim()||'Saved version',pinned:true});renderRecover(body);return
+    }
+    if(vx){await idbRun(['snaps'],y=>y.objectStore('snaps').delete(+vx.dataset.vx));renderRecover(body);return}
     if(rv){
       const s=snaps.find(x=>x.sid===+rv.dataset.rv);if(!s)return;
       if(!confirm('Replace the current text with the version from '+when(s.at)+'? The current text is saved first, so you can come back to it.'))return;
@@ -956,11 +1079,102 @@ async function renderRecover(body){
     }
   }
 }
+function typewriterScroll(){
+  if(!P.tw)return;const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return;
+  const r=s.getRangeAt(0).cloneRange();let rc=r.getClientRects()[0];
+  if(!rc){const n=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;rc=n&&n.getBoundingClientRect()}
+  if(!rc)return;const m=$('main'),mr=m.getBoundingClientRect();m.scrollTop+=rc.top-(mr.top+mr.height*0.42)
+}
+ed.addEventListener('input',()=>requestAnimationFrame(typewriterScroll));
+document.addEventListener('selectionchange',()=>{if(P.tw&&document.activeElement===ed)requestAnimationFrame(typewriterScroll)});
+const typingOn=()=>document.body.classList.toggle('typing',[ed,title].includes(document.activeElement));
+addEventListener('focusin',typingOn);addEventListener('focusout',()=>setTimeout(typingOn,80));
+
+/* ---------- Goals: today, session, streak, last 7 days, and a finish estimate ---------- */
+function dayKey(off){const d=new Date();d.setDate(d.getDate()-off);return iso(d)}
+function streakNow(){let s=0,o=(stats.days[dayKey(0)]||0)>0?0:1;while((stats.days[dayKey(o)]||0)>0){s++;o++}return s}
+function renderGoals(body){
+  const today=stats.days[dayKey(0)]||0,g=stats.goal||500,pct=Math.min(100,Math.round(today/g*100));
+  const last=[...Array(7)].map((_,i)=>({k:dayKey(6-i),n:stats.days[dayKey(6-i)]||0}));
+  const max=Math.max(g,...last.map(x=>x.n),1),week=last.reduce((a,x)=>a+x.n,0),act=last.filter(x=>x.n>0).length,avg=act?Math.round(week/act):0;
+  const best=Math.max(0,...Object.values(stats.days)),now=(ed.innerText.trim().match(/\S+/g)||[]).length,left=Math.max(0,goal-now);
+  let piece='';
+  if(goal){const pp=Math.min(100,Math.round(now/goal*100)),dd=Math.ceil(left/(avg||1));piece='<div class="sh">This piece</div><div>'+now+' of '+goal+' words ('+pp+'%)</div><div class="gbar"><i style="width:'+pp+'%"></i></div><div class="note">'+(left===0?'You have reached your goal.':avg?'At your average of '+avg+' words a day, about '+dd+(dd===1?' day':' days')+' to go.':'Write on a few days and an estimate will appear here.')+'</div>'}
+  else piece='<div class="sh">This piece</div><div class="note">'+now+' words so far. Set a piece goal to see progress and an estimate.</div>';
+  body.innerHTML='<div class="sh">Today</div><div>'+today+' of '+g+' words ('+pct+'%)</div><div class="gbar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="gstat"><div><b>'+session+'</b>this session</div><div><b>'+streakNow()+'</b>day streak</div><div><b>'+best+'</b>best day</div></div>'+
+    '<div class="sh">Last 7 days \u00b7 '+week+' words'+(avg?' \u00b7 about '+avg+' on days you write':'')+'</div>'+
+    '<div class="gweek">'+last.map((x,i)=>'<div'+(i===6?' class="today"':'')+'><i style="height:'+Math.max(3,Math.round(x.n/max*70))+'px"></i>'+new Date(x.k+'T00:00').toLocaleDateString([],{weekday:'narrow'})+'</div>').join('')+'</div>'+
+    piece+'<div style="display:flex;gap:8px;margin-top:12px"><button class="rb" id="gset" style="flex:1">Daily goal</button><button class="rb ghost" id="gpiece" style="flex:1">Piece goal</button></div>';
+  body.onclick=e=>{
+    if(e.target.id==='gset'){const v=prompt('Daily word goal',stats.goal||500);if(v!==null){stats.goal=Math.max(10,parseInt(v)||500);statsDirty=true;flush().catch(()=>{});renderGoals(body)}}
+    if(e.target.id==='gpiece'){const v=prompt(trs('Word goal (0 to clear)'),goal||'1000');if(v!==null){goal=Math.max(0,parseInt(v)||0);words();queue();renderGoals(body)}}
+  }
+}
+/* ---------- Snippets: structures for songs, essays, stories and sermons ---------- */
+const SNIP={
+  song:{label:'Song',kind:'sec',items:[
+    ['Verse and chorus',['Verse 1','Chorus','Verse 2','Chorus','Bridge','Chorus']],
+    ['With a pre-chorus',['Verse 1','Pre-Chorus','Chorus','Verse 2','Pre-Chorus','Chorus','Bridge','Chorus','Outro']],
+    ['Verse driven (AABA)',['Verse 1','Verse 2','Bridge','Verse 3']],
+    ['Praise song',['Verse 1','Refrain','Verse 2','Refrain','Verse 3','Refrain']],
+    ['Rap or spoken word',['Intro','Verse 1','Hook','Verse 2','Hook','Verse 3','Hook','Outro']]]},
+  essay:{label:'Essay',kind:'h2',items:[
+    ['Standard',['Introduction','Body 1','Body 2','Body 3','Conclusion']],
+    ['Argumentative',['Introduction and thesis','Background','Argument 1','Argument 2','Counter-argument and reply','Conclusion']],
+    ['Compare and contrast',['Introduction','Subject A','Subject B','Similarities','Differences','Conclusion']],
+    ['Problem and solution',['Introduction','The problem','Causes','Proposed solution','Expected results','Conclusion']]]},
+  story:{label:'Story',kind:'h2',items:[
+    ['Three acts',['Act I: Setup','Act II: Confrontation','Act III: Resolution']],
+    ['Hero\u2019s journey (short)',['The ordinary world','The call','The trials','The crisis','The return']],
+    ['Freytag\u2019s pyramid',['Exposition','Rising action','Climax','Falling action','Resolution']],
+    ['Short story beats',['Opening image','Inciting moment','The turn','Climax','Closing image']]]},
+  sermon:{label:'Sermon',kind:'h2',items:[
+    ['Expository',['Introduction','The text','Explanation','Illustration','Application','Conclusion and call']],
+    ['Topical',['Introduction','The question','Foundation in Scripture','Key points','Application','Closing']],
+    ['Three points',['Opening','Point 1','Point 2','Point 3','Closing and invitation']]]}
+};
+let snipCat=null;
+function renderSnip(body){
+  const cat=snipCat||({lyrics:'song',essay:'essay'}[mode]||'story'),S=SNIP[cat];
+  body.innerHTML='<div class="seg">'+Object.keys(SNIP).map(k=>'<button data-sc="'+k+'" class="'+(k===cat?'on':'')+'">'+SNIP[k].label+'</button>').join('')+'</div>'+
+    S.items.map((it,i)=>'<button data-u class="tocr" data-si="'+i+'"><b>'+esc(it[0])+'</b><br><small style="color:var(--mute);font-weight:400">'+esc(it[1].join(' \u00b7 '))+'</small></button>').join('')+
+    '<div class="note">Tap a structure to add its sections where your cursor is.</div>';
+  body.onclick=e=>{
+    const sc=e.target.closest('[data-sc]'),si=e.target.closest('[data-si]');
+    if(sc){snipCat=sc.dataset.sc;renderSnip(body);return}
+    if(si){
+      const it=S.items[+si.dataset.si],html=it[1].map(n=>S.kind==='sec'?'<div class="sec">'+esc(n)+'</div><div><br></div>':'<h2>'+esc(n)+'</h2><div><br></div>').join('');
+      closeSide();restoreSel();document.execCommand('insertHTML',false,html);queue()
+    }
+  }
+}
+$('#count').onclick=()=>openSide('goals');$('#saved').onclick=()=>openSide('recover');
 let sideKind=null;
 function closeSide(){$('#side').hidden=true;sideKind=null}
 $('#sideclose').onclick=closeSide;
 $('#side').addEventListener('click',e=>{if(e.target.id==='side')closeSide()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
+document.addEventListener('keydown',e=>{
+  const mod=e.ctrlKey||e.metaKey,k=(e.key||'').toLowerCase();
+  if(k==='escape'){
+    if(!$('#side').hidden){closeSide();return}
+    if(!$('#docs').hidden){closeDocs();return}
+    if(!$('#picker').hidden){$('#picker').hidden=true;return}
+    if(!$('#findbar').hidden){$('#findbar').hidden=true;return}
+    if(document.body.classList.contains('more-open')){setMore(false);return}
+    return
+  }
+  if(mod&&k==='s'){e.preventDefault();clearTimeout(t);save();return}
+  if(mod&&k==='f'){e.preventDefault();$('#findbar').hidden=false;$('#fq').focus();$('#fq').select()}
+});
+/* Script mode: Tab and Shift+Tab walk through the line types */
+ed.addEventListener('keydown',e=>{
+  if(mode!=='script'||e.key!=='Tab'||e.ctrlKey||e.metaKey||e.altKey)return;
+  e.preventDefault();const b=curBlock();if(!b)return;
+  const order=['h','a','c','d','p','t'],cur=(String(b.className).match(/s-(\w)/)||[0,'a'])[1];
+  const n=order[(order.indexOf(cur)+(e.shiftKey?order.length-1:1))%order.length];
+  b.className='s-'+n;$('#elem').value=n;queue()
+});
 function openSide(k){sideKind=k;$('#side').hidden=false;renderSide()}
 const jump=el=>{closeSide();el.scrollIntoView({block:'start',behavior:'smooth'})};
 function sylEN(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;if(!/[td]ed$/.test(w))w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'');w=w.replace(/^y/,'');const m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1}
@@ -978,32 +1192,34 @@ function refHtml(r){
 }
 function renderSide(){
   const body=$('#sidebody');
-  const T={toc:'Contents',syl:'Syllables',refs:'References',entries:'Journal entries',scenes:'Scenes',recover:'Recovery'}[sideKind];
+  const T={toc:'Contents',syl:'Syllables',refs:'References',entries:'Journal entries',scenes:'Scenes',recover:'Recovery',goals:'Goals',snip:'Snippets'}[sideKind];
   $('#sidetitle').textContent=T;
   if(sideKind==='toc'){
     const hs=[...ed.querySelectorAll('h1,h2,h3,h4')];
-    body.innerHTML=hs.length?hs.map((x,i)=>'<button class="tocr l'+x.tagName[1]+'" data-i="'+i+'">'+esc(x.textContent||trs('(empty heading)'))+'</button>').join(''):'<div class="note">No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.</div>';
+    body.innerHTML=hs.length?hs.map((x,i)=>'<button data-u class="tocr l'+x.tagName[1]+'" data-i="'+i+'">'+esc(x.textContent||trs('(empty heading)'))+'</button>').join(''):'<div class="note">No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.</div>';
     body.onclick=e=>{const b=e.target.closest('.tocr');if(b)jump(hs[+b.dataset.i])};
+  }else if(sideKind==='goals'){renderGoals(body);
+  }else if(sideKind==='snip'){renderSnip(body);
   }else if(sideKind==='recover'){renderRecover(body);
   }else if(sideKind==='scenes'){
     const ss=[...ed.querySelectorAll('.s-h')].filter(x=>x.textContent.trim());
-    body.innerHTML=ss.length?ss.map((x,i)=>'<button class="tocr" data-i="'+i+'">'+(i+1)+'. '+esc(x.textContent.trim().toUpperCase())+'</button>').join(''):'<div class="note">No scenes yet. Set a line to Scene Heading, like INT. KITCHEN - DAY.</div>';
+    body.innerHTML=ss.length?ss.map((x,i)=>'<button data-u class="tocr" data-i="'+i+'">'+(i+1)+'. '+esc(x.textContent.trim().toUpperCase())+'</button>').join(''):'<div class="note">No scenes yet. Set a line to Scene Heading, like INT. KITCHEN - DAY.</div>';
     body.onclick=e=>{const b=e.target.closest('.tocr');if(b)jump(ss[+b.dataset.i])};
   }else if(sideKind==='entries'){
     const js=[...ed.querySelectorAll('.jd')];
-    body.innerHTML=js.length?js.map((x,i)=>'<button class="tocr" data-i="'+i+'">'+esc(x.textContent)+'</button>').join(''):'<div class="note">No entries yet. Tap Today to add one.</div>';
+    body.innerHTML=js.length?js.map((x,i)=>'<button data-u class="tocr" data-i="'+i+'">'+esc(x.textContent)+'</button>').join(''):'<div class="note">No entries yet. Tap Today to add one.</div>';
     body.onclick=e=>{const b=e.target.closest('.tocr');if(b)jump(js[+b.dataset.i])};
   }else if(sideKind==='syl'){
     const G=[{n:'',l:[]}];
     [...ed.childNodes].forEach(k=>{const tx=(k.textContent||'').replace(/\u00a0/g,' ').trim();if(!tx)return;if(k.classList&&k.classList.contains('sec'))G.push({n:tx,l:[]});else G[G.length-1].l.push(tx)});
     let html='<div class="seg"><button data-lang="en" class="'+(P.lang==='en'?'on':'')+'">English</button><button data-lang="vw" class="'+(P.lang!=='en'?'on':'')+'">By vowels</button></div>';
     const any=G.some(g=>g.l.length);
-    G.forEach(g=>{if(!g.l.length&&!g.n)return;if(g.n)html+='<div class="sh">'+esc(g.n)+' \u00b7 '+trf(g.l.length===1?'{n} line':'{n} lines',{n:g.l.length})+'</div>';g.l.forEach(l=>{html+='<div class="sl"><b>'+sylOf(l)+'</b><span>'+esc(l)+'</span></div>'})});
+    G.forEach(g=>{if(!g.l.length&&!g.n)return;if(g.n)html+='<div data-u class="sh">'+esc(g.n)+' \u00b7 '+trf(g.l.length===1?'{n} line':'{n} lines',{n:g.l.length})+'</div>';g.l.forEach(l=>{html+='<div data-u class="sl"><b>'+sylOf(l)+'</b><span>'+esc(l)+'</span></div>'})});
     if(!any)html+='<div class="note">Write a few lines and their syllable counts will show here.</div>';
     body.innerHTML=html+'<div class="note">Counts are estimates. English uses common spelling rules; By vowels counts every vowel as one beat.</div>';
     body.onclick=e=>{const b=e.target.closest('[data-lang]');if(b){P.lang=b.dataset.lang;apply();renderSide()}};
   }else if(sideKind==='refs'){
-    const rows=refs.map((r,i)=>'<div class="rr"><span>'+esc(citeOf(r))+' \u2013 '+esc(r.t)+'</span><button data-cite="'+i+'">Cite</button><button data-del="'+i+'" aria-label="Remove">&times;</button></div>').join('');
+    const rows=refs.map((r,i)=>'<div class="rr"><span data-u>'+esc(citeOf(r))+' \u2013 '+esc(r.t)+'</span><button data-cite="'+i+'">Cite</button><button data-del="'+i+'" aria-label="Remove">&times;</button></div>').join('');
     body.innerHTML='<div class="seg"><button data-cs="apa" class="'+(P.cs==='apa'?'on':'')+'">APA 7</button><button data-cs="harvard" class="'+(P.cs==='harvard'?'on':'')+'">Harvard</button></div>'+
       '<div class="rf"><select id="rt"><option value="book">Book</option><option value="article">Journal article</option><option value="web">Website</option></select><input id="ra" placeholder="Author(s): Surname, I.; Surname, I."><input id="ry" placeholder="Year"><input id="rtl" placeholder="Title"><input id="rs" placeholder="Publisher, journal or website name"><input id="rd" placeholder="Volume(issue), pages (articles)"><input id="ru" placeholder="Link (websites)"><button id="radd" class="rb">Add source</button></div>'+
       '<div class="sh">Your sources</div>'+(rows||'<div class="note">No sources yet.</div>')+(refs.length?'<button id="rins" class="rb ghost">Insert reference list at cursor</button>':'');
@@ -1018,6 +1234,7 @@ function renderSide(){
     };
   }
 }
+if(P.ui&&P.ui!=='en')setUI(P.ui);
 showLaunch();
 const FONT_FILES=['gelasio-roman','gelasio-italic','cardo-400','cardo-400i','cardo-700','crimson-400','crimson-400i','crimson-700','crimson-700i','outfit-400','outfit-700','jakarta-400','jakarta-700'].map(n=>'fonts/'+n+'.woff');
 function warmFonts(){if(!navigator.onLine||(navigator.connection&&navigator.connection.saveData))return;FONT_FILES.forEach(u=>fetch(u).catch(()=>{}))}
