@@ -135,6 +135,14 @@ select option{background:var(--paper);color:var(--ink)}
 .card b{display:block;font-size:16px;margin-bottom:6px}
 .card span{display:block;font-size:12.5px;line-height:1.4;color:var(--mute)}
 .card:active{border-color:var(--pop)}
+.pkh b small{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pop);margin-bottom:8px}
+.pkh b.big{font-size:22px;line-height:1.25}
+.card.lang{min-height:104px}
+.card.lang b{font-size:19px}
+.card.lang.on{border-color:var(--pop);background:var(--paper);box-shadow:0 0 0 1px var(--pop)}
+#pkback{display:flex;align-items:center;gap:4px;margin-top:12px;border:0;background:none;color:var(--mute);font:13px system-ui,sans-serif;padding:6px 2px}
+#pkback[hidden]{display:none}
+#pkclose[hidden],.cards[hidden]{display:none}
 [data-for]{display:none}
 body[data-mode=prose] [data-for~=prose],body[data-mode=poem] [data-for~=poem],body[data-mode=lyrics] [data-for~=lyrics],body[data-mode=essay] [data-for~=essay],body[data-mode=journal] [data-for~=journal],body[data-mode=script] [data-for~=script]{display:block}
 #saved{display:flex;align-items:center;gap:5px}
@@ -390,7 +398,6 @@ main{overflow:visible;padding:0}
   </select>
   <button class="st" data-a="tw" id="twbtn" aria-pressed="false">Typewriter</button>
   <button class="st" data-a="goals">Goals</button>
-  <label class="lab"><span>Language</span><select id="lang" data-u aria-label="Language"><option value="en">English</option><option value="sn">chiShona</option></select></label>
   <select id="exp" aria-label="Export">
     <option value="" selected disabled hidden>Export</option>
     <option value="pdf">PDF (print)</option>
@@ -407,9 +414,13 @@ main{overflow:visible;padding:0}
 </main>
 <footer><button id="state" aria-label="Draft. Tap to mark as finished">Draft</button><span id="saved"><i id="dot"></i><span id="fstat">Saved</span></span><span id="count">0 words</span></footer>
 <div id="picker">
-  <div class="pk" role="dialog" aria-label="What are you writing?">
+  <div class="pk" role="dialog" aria-labelledby="pktitle">
     <div class="pkh"><b id="pktitle">What are you writing?</b><button id="pkclose" aria-label="Close">&times;</button></div>
-    <div class="cards">
+    <div class="cards" id="langcards" hidden>
+      <button class="card lang" data-l="en" data-u><b>English</b><span>Write in any language. The app speaks English.</span></button>
+      <button class="card lang" data-l="sn" data-u><b>chiShona</b><span>Nyora nemutauro upi zvawo. App inotaura chiShona.</span></button>
+    </div>
+    <div class="cards" id="modecards">
       <button class="card" data-m="prose"><b>Prose</b><span>Stories, chapters and long-form writing, laid out like a book page.</span></button>
       <button class="card" data-m="poem"><b>Poem</b><span>Keeps every line break exactly as you type it.</span></button>
       <button class="card" data-m="lyrics"><b>Lyrics</b><span>Songs, with Verse, Chorus and Bridge labels.</span></button>
@@ -418,6 +429,7 @@ main{overflow:visible;padding:0}
       <button class="card" data-m="script"><b>Script</b><span>Screenplays and stage scripts, with scene headings and dialogue, in Courier.</span></button>
       <button class="card" data-m="last" id="lastcard" hidden><b>Take me to my last document</b><span id="lastinfo"></span></button>
     </div>
+    <button id="pkback" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Language</span></button>
   </div>
 </div>
 <div id="side" hidden><div class="sheet" role="dialog"><div class="dh"><b id="sidetitle"></b><button id="sideclose" aria-label="Close">&times;</button></div><div id="sidebody"></div></div></div>
@@ -438,7 +450,7 @@ main{overflow:visible;padding:0}
       <div class="snote" id="bkinfo"></div>
     </div>
     <input type="file" id="rfile" hidden>
-    <div class="credit">AfroWriter &middot; <span>Developed by Last Dulani</span> &middot; v22<br>Fonts: Gelasio, Cardo, Crimson Text, Outfit, Plus Jakarta Sans &middot; SIL Open Font License</div>
+    <div class="credit">AfroWriter &middot; <span>Developed by Last Dulani</span> &middot; v23<br>Fonts: Gelasio, Cardo, Crimson Text, Outfit, Plus Jakarta Sans &middot; SIL Open Font License</div>
   </div>
 </div>
 <script>
@@ -446,7 +458,7 @@ main{overflow:visible;padding:0}
 const $=s=>document.querySelector(s), ed=$('#ed'), title=$('#title'), st={set textContent(v){const w=trs(v);$('#status').textContent=w;$('#fstat').textContent=w;$('#dot').className=/Saving/.test(v)?'busy':/Could not/.test(v)?'bad':''},get textContent(){return $('#status').textContent}}, K='afrowriter:doc';
 /* ---------- Language: English and chiShona. Anything without a translation stays in English. ---------- */
 let UI='en';
-const DICT={sn:{"Developed by Last Dulani":"Yakagadzirwa naLast Dulani","Ready":"Ragadzirwa","New":"Idzva","My documents":"Magwaro angu","+ New piece":"+ Chinyorwa chitsva","All":"Zvese","Drafts":"Zvisina kupedziswa","Finished":"Zvakapedziswa","Draft":"Risina kupedziswa","Untitled":"Hapana zita","No pieces yet":"Hapana chati chanyorwa","{mode} · {status} · {n} words · {time}":"{mode} · {status} · mashoko {n} · {time}","What are you writing?":"Uri kunyora chii?","Prose":"Nyaya","Poem":"Nhetembo","Lyrics":"Nziyo","Essay":"Rondedzero","Journal":"Dhayari","Script":"Mutambo","Stories, chapters and long-form writing, laid out like a book page.":"Nyaya, zvitsauko nezvinyorwa zvakareba, zvakarongeka sepeji rebhuku.","Keeps every line break exactly as you type it.":"Inochengetedza mitsetse semanyorero aunoita.","Songs, with Verse, Chorus and Bridge labels.":"Nziyo, dziine zvikamu zve-Verse, Chorus neBridge.","Structured writing with a word goal and double spacing.":"Chinyorwa chine chinangwa chehuwandu hwemashoko uye nzvimbo yakapetwa kaviri pakati pemitsara.","Daily entries with the date added for you, plus a mood tag.":"Zvakanyorwa pazuva zvine zuva racho, pamwe nemanzwiro ako.","Screenplays and stage scripts, with scene headings and dialogue, in Courier.":"Mitsara yemutambo neyechiratidziro, ine misoro yezviitiko nenhaurirano, mumavara eCourier.","Take me to my last document":"Ndiendese kugwaro rangu rekupedzisira","Mode":"Maitiro (Mode)","Format":"Gadzirisa","Styles":"Mhando dzekunyora","Normal text":"Chinyorwa chakajairika","Heading 1":"Musoro 1","Heading 2":"Musoro 2","Heading 3":"Musoro 3","Heading 4":"Musoro 4","List":"Urongwa","Bulleted list":"Urongwa hune zviratidzo","Numbered list":"Urongwa hune manhamba","Export":"Tumira","Contents":"Zviri mukati","Center":"Pakati","Syllables":"Chikamu chezwi","Section":"Chikamu","Verse":"Ndima","Pre-Chorus":"Nhanganyaya yeChorasi","Chorus":"Chorasi","Outro":"Mhedziso","Instrumental Break":"Panozorora vaimbi (Instrumental)","Goal":"Chinangwa","References":"Zvinyorwa zvakashandiswa","Thesis & outline":"Pfungwa guru nemagadzirwo","Pin your thesis and main points here. They stay with this essay but are not part of the text.":"Isa pfungwa dzako huru nemapoinzi pano. Zvinoramba zviri parondedzero iyi asi hazvisi zvimwe zvemashoko endima.","Today":"Nhasi","Mood":"Manzwiro","Happy":"Mufaro","Good":"Zvakanaka","Okay":"Zviri nani","Low":"Zvakadzikira","Sad":"Kusuwa","Entries":"Zvakanyorwa","Line type":"Mhando yemutsetse","Scene Heading":"Musoro weChiitiko","Action":"Chiitiko","Character":"Munhu","Dialogue":"Nhaurirano","Parenthetical":"Zviri mumakomboredzo (Parenthetical)","Transition":"Kuchinja kwechiitiko","Scenes":"Zviitiko","Find":"Tsvaga","Replace with":"Tsiva ne","Next":"Inotevera","Replace":"Tsiva","Start writing here. Everything saves on your device.":"Tanga kunyora pano. Zvese zvinochengetedzwa parunhare/komputa ino.","Saved":"Zvachengetedzwa","Saving...":"Zviri kuchengetedzwa...","Journal entries":"Zvakanyorwa muDiary","No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.":"Hapasati paane misoro. Shandisa Mhando dzekunyora kuwedzera Musoro 1 kusvikira ku4 kuti zvibude pano.","(empty heading)":"(musoro usina chinhu)","No scenes yet. Set a line to Scene Heading, like INT. KITCHEN - DAY.":"Hapasati pave nezviitiko. Isa mutsetse kuMusoro weChiitiko, senge INT. KITCHEN - DAY.","No entries yet. Tap Today to add one.":"Hapasati pave zvakanyorwa. Dzvanya Nhasi kuwedzera chinyorwa.","English":"Chirungu","Shona / Chewa":"chiShona / chiChewa","{n} line":"mutsetse {n}","{n} lines":"mitsetse {n}","Write a few lines and their syllable counts will show here.":"Nyora mitsetse mishoma, huwandu hwezvipandeko huchabuda pano.","Counts are estimates. English uses common spelling rules; Shona and Chewa count vowels.":"Huwandu ifungidziro chete. Chirungu chine mitemo yekuspera; chiShona nechiChewa zvinoverenga zvakandwa (vowels).","Book":"Bhuku","Journal article":"Chinyorwa chemuGwaro","Website":"Dande Mutande (Website)","Author(s): Surname, I.; Surname, I.":"Muimbi/Munyori: Zita Remhuri, I.; Zita Remhuri, I.","Year":"Gore","Title":"Musoro","Publisher, journal or website name":"Mutsikisi, gwaro kana zita reDande Mutande","Volume(issue), pages (articles)":"Vhoriyumu(Nyaya), maseji (zvinyorwa)","Link (websites)":"Link (mawebsite)","Add source":"Wedzera kwakabva mashoko","Your sources":"Kwakabva mashoko ako","No sources yet.":"Hapasati pave nekwakabva mashoko.","Cite":"Nanga kwakabva mashoko (Cite)","Insert reference list at cursor":"Isa urongwa hwekwakabva mashoko pane cursor","Could not save: storage full or blocked":"Yakundikana kuchengeta: ndawo yazara kana kuvharwa","Word file ready":"Gwaro reWord ragadzirwa","Select some text first":"Tanga wasarudza zvimwe zvinyorwa","Not found":"Hazvisati zvawanikwa","{n} replaced":"{n} zvatsiviwa","Add an author and a title":"Wedzera munyori nemusoro","Word goal (0 to clear)":"Chinangwa chemashoko (0 kubvisa)","Rename this piece":"Shandura zita rechinyorwa ichi","Delete \"{title}\" from this device? This cannot be undone.":"Bvisa \"{title}\" pafoni/komputa ino? Izvi hazvigoni kudzorerwa kumashure.","{n} word":"shoko {n}","{n} words":"mashoko {n}","{n} / {goal} words":"mashoko {n} / {goal}","{n} words · {c} chars · {m} min read · {s} words/sentence":"mashoko {n} · mavara {c} · maminitsi {m} ekuverenga · mashoko {s}/pamutsetse","~{n} page · {w} words":"~peji {n} · mashoko {w}","~{n} pages · {w} words":"~mapeji {n} · mashoko {w}","just now":"iye zvino","{n} min ago":"maminitsi {n} akapfuura","{n} h ago":"maawa {n} akapfuura","{n} day ago":"zuva {n} rakapfuura","{n} days ago":"mazuva {n} akapfuura","Available at:":"Inowanikwa pa:","Accessed:":"Zvawanikwa pazuva ra:","n.d.":"n.d. (pausina zuva)","and":"uye","Anon":"Zvisina zita","Welcome":"Mauya / Titambire","Documents":"Magwaro","New piece":"Chinyorwa chitsva","Switch to dark mode":"Shandura kuenda ku-Dark Mode","Switch to light mode":"Shandura kuenda ku-Light Mode","Focus view":"Vanza","Open pieces":"Zvinyorwa zvakavhurwa","Formatting":"Kugadzirisa zvoga","Writing mode":"Manyorerwo","Auto-correct":"Kugadzirisa zvoga","Scene break":"Kumbomira kwechitiko","Insert section":"Isa chikamu","Set word goal":"Isa chinangwa chemashoko","Double spacing":"Mikaha miviri yekunyora","Text size":"Saizi yemavara","Change case":"Shandura mavara","Undo":"Dzorera shure","Redo":"Ita zvakare","Find and replace":"Tsvaga nekutsiva","Close":"Vhara","Draft. Tap to mark as finished":"Chisina kupedziswa. Dzvanya kuratidza kuti chakapedziswa","Finished. Tap to mark as draft":"Chakapedziswa. Dzvanya kuratidza sechisina kupedziswa","Rename":"Ipa rimwe zita","Delete":"Bvisa","Close tab":"Vhara tebhu","Remove":"Bvisa","AfroWriter logo":"Rogo yeAfroWriter","Hi, welcome to AfroWriter.":"Mhoro, AfroWriter inokuchingamidza.","Which language do you prefer?":"Unofarira mutauro upi?","A free, offline writing app.":"App yemahara, inoshanda pasina indaneti."}};
+const DICT={sn:{"Developed by Last Dulani":"Yakagadzirwa naLast Dulani","Ready":"Ragadzirwa","New":"Idzva","My documents":"Magwaro angu","+ New piece":"+ Chinyorwa chitsva","All":"Zvese","Drafts":"Zvisina kupedziswa","Finished":"Zvakapedziswa","Draft":"Risina kupedziswa","Untitled":"Hapana zita","No pieces yet":"Hapana chati chanyorwa","{mode} · {status} · {n} words · {time}":"{mode} · {status} · mashoko {n} · {time}","What are you writing?":"Uri kunyora chii?","Prose":"Nyaya","Poem":"Nhetembo","Lyrics":"Nziyo","Essay":"Rondedzero","Journal":"Dhayari","Script":"Mutambo","Stories, chapters and long-form writing, laid out like a book page.":"Nyaya, zvitsauko nezvinyorwa zvakareba, zvakarongeka sepeji rebhuku.","Keeps every line break exactly as you type it.":"Inochengetedza mitsetse semanyorero aunoita.","Songs, with Verse, Chorus and Bridge labels.":"Nziyo, dziine zvikamu zve-Verse, Chorus neBridge.","Structured writing with a word goal and double spacing.":"Chinyorwa chine chinangwa chehuwandu hwemashoko uye nzvimbo yakapetwa kaviri pakati pemitsara.","Daily entries with the date added for you, plus a mood tag.":"Zvakanyorwa pazuva zvine zuva racho, pamwe nemanzwiro ako.","Screenplays and stage scripts, with scene headings and dialogue, in Courier.":"Mitsara yemutambo neyechiratidziro, ine misoro yezviitiko nenhaurirano, mumavara eCourier.","Take me to my last document":"Ndiendese kugwaro rangu rekupedzisira","Mode":"Maitiro (Mode)","Format":"Gadzirisa","Styles":"Mhando dzekunyora","Normal text":"Chinyorwa chakajairika","Heading 1":"Musoro 1","Heading 2":"Musoro 2","Heading 3":"Musoro 3","Heading 4":"Musoro 4","List":"Urongwa","Bulleted list":"Urongwa hune zviratidzo","Numbered list":"Urongwa hune manhamba","Export":"Tumira","Contents":"Zviri mukati","Center":"Pakati","Syllables":"Chikamu chezwi","Section":"Chikamu","Verse":"Ndima","Pre-Chorus":"Nhanganyaya yeChorasi","Chorus":"Chorasi","Outro":"Mhedziso","Instrumental Break":"Panozorora vaimbi (Instrumental)","Goal":"Chinangwa","References":"Zvinyorwa zvakashandiswa","Thesis & outline":"Pfungwa guru nemagadzirwo","Pin your thesis and main points here. They stay with this essay but are not part of the text.":"Isa pfungwa dzako huru nemapoinzi pano. Zvinoramba zviri parondedzero iyi asi hazvisi zvimwe zvemashoko endima.","Today":"Nhasi","Mood":"Manzwiro","Happy":"Mufaro","Good":"Zvakanaka","Okay":"Zviri nani","Low":"Zvakadzikira","Sad":"Kusuwa","Entries":"Zvakanyorwa","Line type":"Mhando yemutsetse","Scene Heading":"Musoro weChiitiko","Action":"Chiitiko","Character":"Munhu","Dialogue":"Nhaurirano","Parenthetical":"Zviri mumakomboredzo (Parenthetical)","Transition":"Kuchinja kwechiitiko","Scenes":"Zviitiko","Find":"Tsvaga","Replace with":"Tsiva ne","Next":"Inotevera","Replace":"Tsiva","Start writing here. Everything saves on your device.":"Tanga kunyora pano. Zvese zvinochengetedzwa parunhare/komputa ino.","Saved":"Zvachengetedzwa","Saving...":"Zviri kuchengetedzwa...","Journal entries":"Zvakanyorwa muDiary","No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.":"Hapasati paane misoro. Shandisa Mhando dzekunyora kuwedzera Musoro 1 kusvikira ku4 kuti zvibude pano.","(empty heading)":"(musoro usina chinhu)","No scenes yet. Set a line to Scene Heading, like INT. KITCHEN - DAY.":"Hapasati pave nezviitiko. Isa mutsetse kuMusoro weChiitiko, senge INT. KITCHEN - DAY.","No entries yet. Tap Today to add one.":"Hapasati pave zvakanyorwa. Dzvanya Nhasi kuwedzera chinyorwa.","English":"Chirungu","Shona / Chewa":"chiShona / chiChewa","{n} line":"mutsetse {n}","{n} lines":"mitsetse {n}","Write a few lines and their syllable counts will show here.":"Nyora mitsetse mishoma, huwandu hwezvipandeko huchabuda pano.","Counts are estimates. English uses common spelling rules; Shona and Chewa count vowels.":"Huwandu ifungidziro chete. Chirungu chine mitemo yekuspera; chiShona nechiChewa zvinoverenga zvakandwa (vowels).","Book":"Bhuku","Journal article":"Chinyorwa chemuGwaro","Website":"Dande Mutande (Website)","Author(s): Surname, I.; Surname, I.":"Muimbi/Munyori: Zita Remhuri, I.; Zita Remhuri, I.","Year":"Gore","Title":"Musoro","Publisher, journal or website name":"Mutsikisi, gwaro kana zita reDande Mutande","Volume(issue), pages (articles)":"Vhoriyumu(Nyaya), maseji (zvinyorwa)","Link (websites)":"Link (mawebsite)","Add source":"Wedzera kwakabva mashoko","Your sources":"Kwakabva mashoko ako","No sources yet.":"Hapasati pave nekwakabva mashoko.","Cite":"Nanga kwakabva mashoko (Cite)","Insert reference list at cursor":"Isa urongwa hwekwakabva mashoko pane cursor","Could not save: storage full or blocked":"Yakundikana kuchengeta: ndawo yazara kana kuvharwa","Word file ready":"Gwaro reWord ragadzirwa","Select some text first":"Tanga wasarudza zvimwe zvinyorwa","Not found":"Hazvisati zvawanikwa","{n} replaced":"{n} zvatsiviwa","Add an author and a title":"Wedzera munyori nemusoro","Word goal (0 to clear)":"Chinangwa chemashoko (0 kubvisa)","Rename this piece":"Shandura zita rechinyorwa ichi","Delete \"{title}\" from this device? This cannot be undone.":"Bvisa \"{title}\" pafoni/komputa ino? Izvi hazvigoni kudzorerwa kumashure.","{n} word":"shoko {n}","{n} words":"mashoko {n}","{n} / {goal} words":"mashoko {n} / {goal}","{n} words · {c} chars · {m} min read · {s} words/sentence":"mashoko {n} · mavara {c} · maminitsi {m} ekuverenga · mashoko {s}/pamutsetse","~{n} page · {w} words":"~peji {n} · mashoko {w}","~{n} pages · {w} words":"~mapeji {n} · mashoko {w}","just now":"iye zvino","{n} min ago":"maminitsi {n} akapfuura","{n} h ago":"maawa {n} akapfuura","{n} day ago":"zuva {n} rakapfuura","{n} days ago":"mazuva {n} akapfuura","Available at:":"Inowanikwa pa:","Accessed:":"Zvawanikwa pazuva ra:","n.d.":"n.d. (pausina zuva)","and":"uye","Anon":"Zvisina zita","Welcome":"Mauya / Titambire","Documents":"Magwaro","New piece":"Chinyorwa chitsva","Switch to dark mode":"Shandura kuenda ku-Dark Mode","Switch to light mode":"Shandura kuenda ku-Light Mode","Focus view":"Vanza","Open pieces":"Zvinyorwa zvakavhurwa","Formatting":"Kugadzirisa zvoga","Writing mode":"Manyorerwo","Auto-correct":"Kugadzirisa zvoga","Scene break":"Kumbomira kwechitiko","Insert section":"Isa chikamu","Set word goal":"Isa chinangwa chemashoko","Double spacing":"Mikaha miviri yekunyora","Text size":"Saizi yemavara","Change case":"Shandura mavara","Undo":"Dzorera shure","Redo":"Ita zvakare","Find and replace":"Tsvaga nekutsiva","Close":"Vhara","Draft. Tap to mark as finished":"Chisina kupedziswa. Dzvanya kuratidza kuti chakapedziswa","Finished. Tap to mark as draft":"Chakapedziswa. Dzvanya kuratidza sechisina kupedziswa","Rename":"Ipa rimwe zita","Delete":"Bvisa","Close tab":"Vhara tebhu","Remove":"Bvisa","AfroWriter logo":"Rogo yeAfroWriter","Hi, welcome to AfroWriter.":"Mhoro, AfroWriter inokuchingamidza.","Which language do you prefer?":"Unofarira mutauro upi?","A free, offline writing app.":"App yemahara, inoshanda pasina indaneti.","Hi, welcome to AfroWriter":"Mhoro, AfroWriter inokuchingamidza","What are you writing today?":"Uri kunyora chii nhasi?","Language":"Mutauro"}};
 function trs(s){
   if(UI==='en'||typeof s!=='string'||!s)return s;const d=DICT[UI];if(!d)return s;
   if(d[s]!=null)return d[s];
@@ -487,7 +499,7 @@ function setUI(code){
   renderTabs();paintState();words();
 }
 
-let t,mode='prose',goal=0,dstate='draft',refs=[];
+let t,mode='prose',goal=0,dstate='draft',refs=[],launching=false;
 function words(){
   const tx=ed.innerText,n=(tx.trim().match(/\S+/g)||[]).length,cnt=$('#count');
   if(mode==='essay'&&goal)cnt.textContent=trf('{n} / {goal} words',{n:n,goal:goal});
@@ -631,7 +643,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#bar,#editrow,#morem
   ed.focus();document.execCommand(b.dataset.c,false,b.dataset.v||null);queue();
 });
 function openDoc(id){clearTimeout(t);save();rng=null;loadDoc(id);openSnap(id);const vw={sc:lib.docs[id].sc,c:lib.docs[id].c};if(!lib.open.includes(id))lib.open.push(id);setMode(mode,true);words();save();renderTabs();paintState();scrollTo(0,0);restoreView(vw)}
-function newPiece(){closeDocs();$('#lastcard').hidden=true;$('#pktitle').textContent='What are you writing?';$('#picker').hidden=false}
+function newPiece(){closeDocs();launching=false;showModes(false);$('#pktitle').textContent=trs('What are you writing?');$('#picker').hidden=false}
 function makePiece(m){
   clearTimeout(t);save();
   const c=lib.docs[lib.cur];
@@ -705,7 +717,7 @@ function apply(){
   if([...fs.options].some(o=>o.value===P.f))fs.value=P.f;
   if([...tfs.options].some(o=>o.value===P.tf))tfs.value=P.tf;
   if(P.theme)document.documentElement.dataset.theme=P.theme;
-  document.body.classList.toggle('dbl',!!P.dbl);document.body.classList.toggle('pc',!!P.center);{const lg=$('#lang');if(lg)lg.value=P.ui||'en'}document.body.classList.toggle('tw',!!P.tw);{const tb=$('#twbtn');if(tb)tb.setAttribute('aria-pressed',!!P.tw)}$('#auto').setAttribute('aria-pressed',!!P.auto);$('#ctr').setAttribute('aria-pressed',!!P.center);const db=$('#dbl');if(db)db.setAttribute('aria-pressed',!!P.dbl);
+  document.body.classList.toggle('dbl',!!P.dbl);document.body.classList.toggle('pc',!!P.center);document.body.classList.toggle('tw',!!P.tw);{const tb=$('#twbtn');if(tb)tb.setAttribute('aria-pressed',!!P.tw)}$('#auto').setAttribute('aria-pressed',!!P.auto);$('#ctr').setAttribute('aria-pressed',!!P.center);const db=$('#dbl');if(db)db.setAttribute('aria-pressed',!!P.dbl);
   if(typeof paintTheme==='function')paintTheme();
   const sz=$('#size');
   if(![...sz.options].some(o=>+o.value===P.s)){const o=new Option(P.s,P.s);const nx=[...sz.options].find(x=>+x.value>P.s);sz.add(o,nx||null)}
@@ -719,7 +731,6 @@ function paintTheme(){const d=isDark();tb.innerHTML=d?ICON.sun:ICON.moon;tb.setA
 tb.addEventListener('click',()=>{P.theme=isDark()?'light':'dark';apply()});
 fs.addEventListener('change',()=>{P.f=fs.value;apply()});
 tfs.addEventListener('change',()=>{P.tf=tfs.value;apply()});
-$('#lang').addEventListener('change',e=>{P.ui=e.target.value;apply();setUI(P.ui)});
 apply();
 function seedScript(){if(ed.innerText.trim()||ed.querySelector('[class^=s-]'))return;ed.innerHTML='<div class="s-h"><br></div>';const d=ed.firstChild,r=document.createRange();r.setStart(d,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 function setMode(m,init){mode=m;document.body.dataset.mode=m;$('#mode').value=m;$('#studiotag').textContent={prose:'Manuscript',poem:'Verse',lyrics:'Songwriter',essay:'Study',journal:'Notebook',script:'Screenplay'}[m]||'';words();if(m==='journal'&&!init&&!ed.innerText.trim())insertToday();if(m==='script'&&!init)seedScript();if(!init)queue()}
@@ -844,15 +855,27 @@ function lastDoc(){
   if(!ids.length)return null;
   return ids.includes(lib.cur)?lib.cur:ids.sort((a,b)=>lib.docs[b].at-lib.docs[a].at)[0]
 }
-function showLaunch(){
-  $('#pktitle').innerHTML=esc(trs('Hi, welcome to AfroWriter.'))+'<span>'+esc(trs('What are you writing today?'))+'</span>';
-  const id=lastDoc(),lc=$('#lastcard');lc.hidden=!id;
-  if(id){const d=lib.docs[id];$('#lastinfo').textContent=trf('{title} \u00b7 {mode} \u00b7 {time}',{title:d.t.trim()||trs('Untitled'),mode:trs(d.m[0].toUpperCase()+d.m.slice(1)),time:ago(d.at)})}
-  $('#picker').hidden=false;
+/* Step 2: language. Step 3: what are you writing today. Step 4: straight into that mode. */
+function showLang(){
+  const pt=$('#pktitle');pt.classList.add('big');
+  pt.innerHTML='<small>'+esc(trs('Hi, welcome to AfroWriter'))+'</small>'+esc(trs('What language do you prefer?'));
+  $('#langcards').hidden=false;$('#modecards').hidden=true;$('#pkback').hidden=true;
+  document.querySelectorAll('.card.lang').forEach(c=>c.classList.toggle('on',c.dataset.l===(P.ui||'en')));
+  $('#pkclose').hidden=launching;
 }
+function showModes(withLast){
+  const pt=$('#pktitle');pt.classList.toggle('big',!!withLast);pt.textContent=trs('What are you writing today?');
+  $('#langcards').hidden=true;$('#modecards').hidden=false;$('#pkback').hidden=!launching;$('#pkclose').hidden=launching;
+  const id=withLast?lastDoc():null,lc=$('#lastcard');lc.hidden=!id;
+  if(id){const d=lib.docs[id];$('#lastinfo').textContent=trf('{title} \u00b7 {mode} \u00b7 {time}',{title:(d.t||'').trim()||trs('Untitled'),mode:trs(d.m[0].toUpperCase()+d.m.slice(1)),time:ago(d.at)})}
+}
+function showLaunch(){launching=true;showLang();$('#picker').hidden=false}
 $('#picker').addEventListener('click',e=>{
-  if(e.target.id==='picker'||e.target.closest('#pkclose')){$('#picker').hidden=true;return}
+  if(e.target.id==='picker'||e.target.closest('#pkclose')){if(!launching)$('#picker').hidden=true;return}
+  if(e.target.closest('#pkback')){showLang();return}
   const c=e.target.closest('.card');if(!c)return;
+  if(c.dataset.l){P.ui=c.dataset.l;apply();setUI(P.ui);showModes(true);return}
+  launching=false;
   if(c.dataset.m==='last'){const id=lastDoc();$('#picker').hidden=true;if(id&&id!==lib.cur)openDoc(id);return}
   makePiece(c.dataset.m);
 });
@@ -1159,7 +1182,7 @@ document.addEventListener('keydown',e=>{
   if(k==='escape'){
     if(!$('#side').hidden){closeSide();return}
     if(!$('#docs').hidden){closeDocs();return}
-    if(!$('#picker').hidden){$('#picker').hidden=true;return}
+    if(!$('#picker').hidden){if(!launching)$('#picker').hidden=true;return}
     if(!$('#findbar').hidden){$('#findbar').hidden=true;return}
     if(document.body.classList.contains('more-open')){setMore(false);return}
     return
