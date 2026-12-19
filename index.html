@@ -232,10 +232,13 @@ body[data-mode=prose] .page{background-image:linear-gradient(rgba(255,176,64,.07
 body[data-mode=poem] .page{background-image:linear-gradient(rgba(150,110,255,.09),rgba(150,110,255,.03))}
 body[data-mode=poem] #title{text-align:center}
 body[data-mode=poem] #ed{line-height:2}
-body[data-mode=lyrics] .page{background-image:linear-gradient(#1c0654,#1c0654);border-color:#3a3478}
-body[data-mode=lyrics] #title,body[data-mode=lyrics] #ed{color:#f1efff;caret-color:#ff7aa8}
-body[data-mode=lyrics] #ed:empty:before{color:#a9a4d6}
-body[data-mode=lyrics] #ed .sec{color:#ff7aa8}
+/* Lyrics: soft pink page in light mode, indigo studio page in dark mode */
+body[data-mode=lyrics] .page{background-image:linear-gradient(rgba(217,58,115,.07),rgba(217,58,115,.03))}
+:root[data-theme=dark] body[data-mode=lyrics] .page{background-image:linear-gradient(#1c0654,#1c0654);border-color:#3a3478}
+:root[data-theme=dark] body[data-mode=lyrics] #title,:root[data-theme=dark] body[data-mode=lyrics] #ed{color:#f1efff;caret-color:#ff7aa8}
+:root[data-theme=dark] body[data-mode=lyrics] #ed:empty:before{color:#a9a4d6}
+:root[data-theme=dark] body[data-mode=lyrics] #ed .sec{color:#ff7aa8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-mode=lyrics] .page{background-image:linear-gradient(#1c0654,#1c0654);border-color:#3a3478}:root:not([data-theme=light]) body[data-mode=lyrics] #title,:root:not([data-theme=light]) body[data-mode=lyrics] #ed{color:#f1efff;caret-color:#ff7aa8}:root:not([data-theme=light]) body[data-mode=lyrics] #ed:empty:before{color:#a9a4d6}:root:not([data-theme=light]) body[data-mode=lyrics] #ed .sec{color:#ff7aa8}}
 body[data-mode=journal] .page{background-image:linear-gradient(rgba(255,215,140,.10),rgba(255,215,140,.10))}
 body[data-mode=journal] #ed{line-height:32px;background-image:repeating-linear-gradient(transparent 0,transparent 31px,rgba(130,130,200,.2) 31px,rgba(130,130,200,.2) 32px);background-attachment:local}
 body[data-mode=journal] #ed div,body[data-mode=journal] #ed p{margin:0;line-height:32px}
