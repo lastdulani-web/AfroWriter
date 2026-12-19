@@ -52,7 +52,7 @@ main{flex:1;overflow-y:auto;padding:14px 10px calc(14px + env(safe-area-inset-bo
 .page{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:4px;min-height:100%;padding:22px 20px}
 #title{width:100%;border:0;background:none;color:var(--ink);font-weight:700;font-size:26px;line-height:1.25;font-family:var(--tf);outline:none;padding:0 0 10px;border-bottom:3px solid var(--pop);margin-bottom:14px}
 #ed{outline:none;min-height:50vh;word-wrap:break-word;font-family:var(--ef);font-size:var(--es,17px)}
-#font,#styles,#size,#mode,#exp,#list,#sec,#mood{flex:none;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:14px system-ui,sans-serif;padding:0 6px}
+#font,#styles,#size,#mode,#exp,#list{flex:none;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:14px system-ui,sans-serif;padding:0 6px}
 #ed:empty:before{content:attr(data-ph);color:var(--mute)}
 #ed h1,#ed h2,#ed h3,#ed h4{font-family:var(--tf)}
 #ed h1{font-size:1.4em;line-height:1.3;margin:1em 0 .3em}
@@ -102,23 +102,32 @@ footer{display:flex;justify-content:center;align-items:center;gap:10px}
 .flt button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13px}
 .flt button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 #splash,#cfs{position:fixed;inset:0;z-index:20;background:#1c0654;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(60px + env(safe-area-inset-bottom,0px));text-align:center;font-family:system-ui,sans-serif;transition:opacity .35s}
-#cfs{z-index:21}
+#cfs{z-index:21;background:#fff;color:#1c0654}
 .sp-logo{border-radius:30px;margin-bottom:26px}
 .sp-name{font-size:clamp(34px,11vw,48px);font-weight:800;letter-spacing:-.01em;line-height:1;margin:0 0 22px}
-.sp-name i{font-style:normal;color:var(--pop)}
+.sp-name i{font-style:normal;font-weight:300;color:var(--pop)}
 #splash .dev{font-size:14px;color:rgba(255,255,255,.6)}
-#cfs img{max-width:68vw;max-height:40vh;object-fit:contain}
-#cfs .cfs-word{font-size:clamp(20px,6.4vw,28px);font-weight:300;letter-spacing:.18em;line-height:1.5;text-transform:uppercase}
-#cfs .cfs-word b{display:block;font-weight:800;letter-spacing:.08em}
+#cfs img{width:min(56vw,220px);height:auto;margin-bottom:14px}
+#cfs .cfs-name{font-size:clamp(15px,4.6vw,19px);font-weight:300;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+#cfs .cfs-name b{display:block;font-weight:800;letter-spacing:.06em}
 @keyframes spIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){.sp-logo{animation:spIn .5s ease both}.sp-name{animation:spIn .5s .1s ease both}#splash .dev{animation:spIn .5s .2s ease both}#cfs>*{animation:spIn .45s ease both}}
 #splash.out,#cfs.out{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#splash,#cfs{transition:none}}
 .credit{padding:10px 14px;font-size:12px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
 .lab{flex:none;display:flex;align-items:center;gap:2px;height:38px;border:1px solid var(--line);border-radius:8px;padding-left:9px;background:var(--paper);font:700 11px system-ui,sans-serif;letter-spacing:.08em;color:var(--mute)}
-.lab #lang{border:0;background:var(--paper);height:100%;font-weight:600}
 .lab #font,.lab #tfont{border:0;background:var(--paper);height:100%;font-weight:600;width:auto;max-width:150px}
-#mode{color:var(--pop);font-weight:700;border-color:var(--pop)}
+.pill{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px system-ui,sans-serif}
+#mode.pill{-webkit-appearance:none;appearance:none;color:var(--pop);font-weight:700;border-color:var(--pop);padding-right:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='%23d93a73' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center}
+#editrow #mode.pill{height:40px;width:auto;border-radius:999px;font-size:13px}
+#toolmenu #sec,#toolmenu #mood{width:104px;border-radius:999px;height:40px;padding:0 28px 0 14px;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='%236a6d8c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center}
+#toolbtn .chev{transition:transform .25s}
+#toolbtn[aria-expanded=true]{background:var(--pop);border-color:var(--pop);color:#fff}
+#toolbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+#toolmenu{display:none;padding:8px 10px;background:var(--paper);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}
+body.tools-open #toolmenu{display:block}
+#studio{display:flex;flex-wrap:wrap;gap:8px}
+body.focus #toolmenu{display:none}
 select option{background:var(--paper);color:var(--ink)}
 #bar svg{display:block}
 #picker{position:fixed;inset:0;z-index:15;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif}
@@ -185,21 +194,19 @@ main{padding:0 0 calc(10px + env(safe-area-inset-bottom))}
 #bar{flex-wrap:wrap;overflow:visible;padding:4px 6px;gap:2px 4px}
 #bar .sep{display:none}
 #bar button{height:34px;min-width:34px;padding:0 8px}
-#font,#styles,#size,#mode,#exp,#list,#sec,#mood{height:34px;font-size:13px;padding:0 2px 0 5px}
-#sec{width:84px}#mood{width:72px}#mode{width:78px}#styles{width:80px}#list{width:58px}#font{width:118px}#tfont{width:98px}#size{width:50px}#exp{width:70px}
+#font,#styles,#size,#mode,#exp,#list{height:34px;font-size:13px;padding:0 2px 0 5px}
+#styles{width:80px}#list{width:58px}#font{width:118px}#tfont{width:98px}#size{width:50px}#exp{width:70px}
 .lab{height:34px}
 #bar button{min-width:36px}
 #bar button{padding:0 6px;min-width:32px}
 #bar .lbl{display:none}
 }
 @media(max-width:380px){header b{font-size:12.5px;letter-spacing:.12em}header{gap:7px;padding:8px 9px}}
-#editrow{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--paper);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif;overflow-x:auto;scrollbar-width:none}
+#editrow{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--paper);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}
 #editrow::-webkit-scrollbar{display:none}
-#studio{display:flex;align-items:center;gap:6px;flex:none}
-#studiotag{flex:none;font:700 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--pop);padding:0 6px 0 2px}
 .st{flex:none;height:40px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px system-ui,sans-serif;white-space:nowrap}
 .st:active,.st[aria-pressed=true]{background:var(--pop);border-color:var(--pop);color:#fff}
-#editrow select.st,#moremenu select{height:40px;padding:0 10px}
+#studio select.st,#moremenu select{height:40px;padding:0 10px;font-weight:600}
 body[data-ui]:not([data-ui=en]) #bar select,body[data-ui]:not([data-ui=en]) #moremenu select{width:auto;max-width:176px}
 #moremenu #size,#moremenu #exp{width:auto;min-width:76px}
 #editbtn{display:none;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13px;flex:none}
@@ -245,6 +252,7 @@ header{padding-top:26px}
 .snote{font-size:11.5px;color:var(--mute);margin:6px 2px 0}
 #saved{cursor:pointer}
 @media print{
+#toolmenu{display:none!important}
 .safe{display:none!important}
 body::before{display:none}
 #editrow,#moremenu,#picker,#findbar,#side{display:none!important}
@@ -278,9 +286,17 @@ main{overflow:visible;padding:0}
 <div id="tabs" role="tablist" aria-label="Open pieces"></div>
 <div id="editrow">
   <button id="editbtn" aria-label="Format" aria-expanded="false" aria-controls="bar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Format</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  <div id="studio" role="toolbar" aria-label="Studio tools">
-    <span id="studiotag"></span>
-    <button class="st" data-for="prose" data-a="auto" id="auto" aria-pressed="true" aria-label="Auto-correct">Auto</button>
+  <select id="mode" class="pill" aria-label="Writing mode">
+    <option value="prose">Prose</option>
+    <option value="poem">Poem</option>
+    <option value="lyrics">Lyrics</option>
+    <option value="journal">Journal</option>
+  </select>
+  <button id="toolbtn" class="pill" aria-expanded="false" aria-controls="toolmenu"><span id="toollbl">Auto</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+<div id="toolmenu" role="toolbar" aria-label="Mode tools">
+  <div id="studio">
+    <button class="st" data-for="prose" data-a="auto" id="auto" aria-pressed="true">Auto-correct</button>
     <button class="st" data-for="prose" data-ins="sb" aria-label="Scene break">* * *</button>
     <button class="st" data-for="poem" data-a="center" id="ctr" aria-pressed="false">Center</button>
     <button class="st" data-for="lyrics" data-sec="Verse">Verse</button>
@@ -296,13 +312,6 @@ main{overflow:visible;padding:0}
   </div>
 </div>
 <div id="bar" role="toolbar" aria-label="Formatting">
-  <select id="mode" aria-label="Writing mode">
-    <option value="prose">Prose</option>
-    <option value="poem">Poem</option>
-    <option value="lyrics">Lyrics</option>
-    <option value="journal">Journal</option>
-  </select>
-  <span class="sep"></span>
   <select id="styles" aria-label="Styles">
     <option value="" selected disabled hidden>Styles</option>
     <option value="p">Normal text</option>
@@ -382,7 +391,7 @@ main{overflow:visible;padding:0}
   </div>
 </div>
 <div id="side" hidden><div class="sheet" role="dialog"><div class="dh"><b id="sidetitle"></b><button id="sideclose" aria-label="Close">&times;</button></div><div id="sidebody"></div></div></div>
-<div id="cfs" aria-hidden="true"><img src="cfs-logo.png" alt="" onerror="this.remove();document.getElementById('cfsw').hidden=false"><div class="cfs-word" id="cfsw" hidden><b>Creative Foundation</b>Software</div></div>
+<div id="cfs" aria-hidden="true"><img src="cfs-logo.png" alt="" width="220" height="220" onerror="this.remove()"><div class="cfs-name"><b>Creative Foundation</b>Software</div></div>
 <div id="splash" aria-hidden="true">
   <img class="sp-logo" src="logo-badge.png" alt="" width="132" height="132">
   <b class="sp-name" data-u>Afro<i>Writer</i></b>
@@ -398,7 +407,7 @@ main{overflow:visible;padding:0}
       <div class="snote" id="bkinfo"></div>
     </div>
     <input type="file" id="rfile" hidden>
-    <div class="credit">AfroWriter &middot; <span>Developed by Last Dulani</span> &middot; v24<br>Fonts: Gelasio, Cardo, Crimson Text, Outfit, Plus Jakarta Sans &middot; SIL Open Font License</div>
+    <div class="credit">AfroWriter &middot; <span>Developed by Last Dulani</span> &middot; v25<br>Fonts: Gelasio, Cardo, Crimson Text, Outfit, Plus Jakarta Sans &middot; SIL Open Font License</div>
   </div>
 </div>
 <script>
@@ -406,7 +415,7 @@ main{overflow:visible;padding:0}
 const $=s=>document.querySelector(s), ed=$('#ed'), title=$('#title'), st={set textContent(v){const w=trs(v);$('#status').textContent=w;$('#fstat').textContent=w;$('#dot').className=/Saving/.test(v)?'busy':/Could not/.test(v)?'bad':''},get textContent(){return $('#status').textContent}}, K='afrowriter:doc';
 /* ---------- Language: English and chiShona. Anything without a translation stays in English. ---------- */
 let UI='en';
-const DICT={sn:{"Developed by Last Dulani":"Yakagadzirwa naLast Dulani","Ready":"Ragadzirwa","New":"Idzva","My documents":"Magwaro angu","+ New piece":"+ Chinyorwa chitsva","All":"Zvese","Drafts":"Zvisina kupedziswa","Finished":"Zvakapedziswa","Draft":"Risina kupedziswa","Untitled":"Hapana zita","No pieces yet":"Hapana chati chanyorwa","{mode} · {status} · {n} words · {time}":"{mode} · {status} · mashoko {n} · {time}","What are you writing?":"Uri kunyora chii?","Prose":"Nyaya","Poem":"Nhetembo","Lyrics":"Nziyo","Journal":"Dhayari","Stories, chapters and long-form writing, laid out like a book page.":"Nyaya, zvitsauko nezvinyorwa zvakareba, zvakarongeka sepeji rebhuku.","Keeps every line break exactly as you type it.":"Inochengetedza mitsetse semanyorero aunoita.","Songs, with Verse, Chorus and Bridge labels.":"Nziyo, dziine zvikamu zve-Verse, Chorus neBridge.","Daily entries with the date added for you, plus a mood tag.":"Zvakanyorwa pazuva zvine zuva racho, pamwe nemanzwiro ako.","Take me to my last document":"Ndiendese kugwaro rangu rekupedzisira","Mode":"Maitiro (Mode)","Format":"Gadzirisa","Styles":"Mhando dzekunyora","Normal text":"Chinyorwa chakajairika","Heading 1":"Musoro 1","Heading 2":"Musoro 2","List":"Urongwa","Bulleted list":"Urongwa hune zviratidzo","Numbered list":"Urongwa hune manhamba","Export":"Tumira","Contents":"Zviri mukati","Center":"Pakati","Syllables":"Chikamu chezwi","Section":"Chikamu","Verse":"Ndima","Pre-Chorus":"Nhanganyaya yeChorasi","Chorus":"Chorasi","Outro":"Mhedziso","Instrumental Break":"Panozorora vaimbi (Instrumental)","Today":"Nhasi","Mood":"Manzwiro","Happy":"Mufaro","Good":"Zvakanaka","Okay":"Zviri nani","Low":"Zvakadzikira","Sad":"Kusuwa","Entries":"Zvakanyorwa","Find":"Tsvaga","Replace with":"Tsiva ne","Next":"Inotevera","Replace":"Tsiva","Start writing here. Everything saves on your device.":"Tanga kunyora pano. Zvese zvinochengetedzwa parunhare/komputa ino.","Saved":"Zvachengetedzwa","Saving...":"Zviri kuchengetedzwa...","Journal entries":"Zvakanyorwa muDiary","No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.":"Hapasati paane misoro. Shandisa Mhando dzekunyora kuwedzera Musoro 1 kusvikira ku4 kuti zvibude pano.","(empty heading)":"(musoro usina chinhu)","No entries yet. Tap Today to add one.":"Hapasati pave zvakanyorwa. Dzvanya Nhasi kuwedzera chinyorwa.","English":"Chirungu","{n} line":"mutsetse {n}","{n} lines":"mitsetse {n}","Write a few lines and their syllable counts will show here.":"Nyora mitsetse mishoma, huwandu hwezvipandeko huchabuda pano.","Counts are estimates. English uses common spelling rules; Shona and Chewa count vowels.":"Huwandu ifungidziro chete. Chirungu chine mitemo yekuspera; chiShona nechiChewa zvinoverenga zvakandwa (vowels).","Title":"Musoro","Could not save: storage full or blocked":"Yakundikana kuchengeta: ndawo yazara kana kuvharwa","Word file ready":"Gwaro reWord ragadzirwa","Not found":"Hazvisati zvawanikwa","{n} replaced":"{n} zvatsiviwa","Rename this piece":"Shandura zita rechinyorwa ichi","Delete \"{title}\" from this device? This cannot be undone.":"Bvisa \"{title}\" pafoni/komputa ino? Izvi hazvigoni kudzorerwa kumashure.","{n} word":"shoko {n}","{n} words":"mashoko {n}","just now":"iye zvino","{n} min ago":"maminitsi {n} akapfuura","{n} h ago":"maawa {n} akapfuura","{n} day ago":"zuva {n} rakapfuura","{n} days ago":"mazuva {n} akapfuura","Welcome":"Mauya / Titambire","Documents":"Magwaro","New piece":"Chinyorwa chitsva","Switch to dark mode":"Shandura kuenda ku-Dark Mode","Switch to light mode":"Shandura kuenda ku-Light Mode","Focus view":"Vanza","Open pieces":"Zvinyorwa zvakavhurwa","Formatting":"Kugadzirisa zvoga","Writing mode":"Manyorerwo","Auto-correct":"Kugadzirisa zvoga","Scene break":"Kumbomira kwechitiko","Insert section":"Isa chikamu","Text size":"Saizi yemavara","Undo":"Dzorera shure","Redo":"Ita zvakare","Find and replace":"Tsvaga nekutsiva","Close":"Vhara","Draft. Tap to mark as finished":"Chisina kupedziswa. Dzvanya kuratidza kuti chakapedziswa","Finished. Tap to mark as draft":"Chakapedziswa. Dzvanya kuratidza sechisina kupedziswa","Rename":"Ipa rimwe zita","Delete":"Bvisa","Close tab":"Vhara tebhu","Remove":"Bvisa","AfroWriter logo":"Rogo yeAfroWriter","Hi, welcome to AfroWriter.":"Mhoro, AfroWriter inokuchingamidza.","Which language do you prefer?":"Unofarira mutauro upi?","A free, offline writing app.":"App yemahara, inoshanda pasina indaneti.","Hi, welcome to AfroWriter":"Mhoro, AfroWriter inokuchingamidza","What are you writing today?":"Uri kunyora chii nhasi?","Language":"Mutauro","Song shapes":"Maumbirwo enziyo"}};
+const DICT={sn:{"Developed by Last Dulani":"Yakagadzirwa naLast Dulani","Ready":"Ragadzirwa","New":"Idzva","My documents":"Magwaro angu","+ New piece":"+ Chinyorwa chitsva","All":"Zvese","Drafts":"Zvisina kupedziswa","Finished":"Zvakapedziswa","Draft":"Risina kupedziswa","Untitled":"Hapana zita","No pieces yet":"Hapana chati chanyorwa","{mode} · {status} · {n} words · {time}":"{mode} · {status} · mashoko {n} · {time}","What are you writing?":"Uri kunyora chii?","Prose":"Nyaya","Poem":"Nhetembo","Lyrics":"Nziyo","Journal":"Dhayari","Stories, chapters and long-form writing, laid out like a book page.":"Nyaya, zvitsauko nezvinyorwa zvakareba, zvakarongeka sepeji rebhuku.","Keeps every line break exactly as you type it.":"Inochengetedza mitsetse semanyorero aunoita.","Songs, with Verse, Chorus and Bridge labels.":"Nziyo, dziine zvikamu zve-Verse, Chorus neBridge.","Daily entries with the date added for you, plus a mood tag.":"Zvakanyorwa pazuva zvine zuva racho, pamwe nemanzwiro ako.","Take me to my last document":"Ndiendese kugwaro rangu rekupedzisira","Mode":"Maitiro (Mode)","Format":"Gadzirisa","Styles":"Mhando dzekunyora","Normal text":"Chinyorwa chakajairika","Heading 1":"Musoro 1","Heading 2":"Musoro 2","List":"Urongwa","Bulleted list":"Urongwa hune zviratidzo","Numbered list":"Urongwa hune manhamba","Export":"Tumira","Contents":"Zviri mukati","Center":"Pakati","Syllables":"Chikamu chezwi","Section":"Chikamu","Verse":"Ndima","Pre-Chorus":"Nhanganyaya yeChorasi","Chorus":"Chorasi","Outro":"Mhedziso","Instrumental Break":"Panozorora vaimbi (Instrumental)","Today":"Nhasi","Mood":"Manzwiro","Happy":"Mufaro","Good":"Zvakanaka","Okay":"Zviri nani","Low":"Zvakadzikira","Sad":"Kusuwa","Entries":"Zvakanyorwa","Find":"Tsvaga","Replace with":"Tsiva ne","Next":"Inotevera","Replace":"Tsiva","Start writing here. Everything saves on your device.":"Tanga kunyora pano. Zvese zvinochengetedzwa parunhare/komputa ino.","Saved":"Zvachengetedzwa","Saving...":"Zviri kuchengetedzwa...","Journal entries":"Zvakanyorwa muDiary","No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.":"Hapasati paane misoro. Shandisa Mhando dzekunyora kuwedzera Musoro 1 kusvikira ku4 kuti zvibude pano.","(empty heading)":"(musoro usina chinhu)","No entries yet. Tap Today to add one.":"Hapasati pave zvakanyorwa. Dzvanya Nhasi kuwedzera chinyorwa.","English":"Chirungu","{n} line":"mutsetse {n}","{n} lines":"mitsetse {n}","Write a few lines and their syllable counts will show here.":"Nyora mitsetse mishoma, huwandu hwezvipandeko huchabuda pano.","Counts are estimates. English uses common spelling rules; Shona and Chewa count vowels.":"Huwandu ifungidziro chete. Chirungu chine mitemo yekuspera; chiShona nechiChewa zvinoverenga zvakandwa (vowels).","Title":"Musoro","Could not save: storage full or blocked":"Yakundikana kuchengeta: ndawo yazara kana kuvharwa","Word file ready":"Gwaro reWord ragadzirwa","Not found":"Hazvisati zvawanikwa","{n} replaced":"{n} zvatsiviwa","Rename this piece":"Shandura zita rechinyorwa ichi","Delete \"{title}\" from this device? This cannot be undone.":"Bvisa \"{title}\" pafoni/komputa ino? Izvi hazvigoni kudzorerwa kumashure.","{n} word":"shoko {n}","{n} words":"mashoko {n}","just now":"iye zvino","{n} min ago":"maminitsi {n} akapfuura","{n} h ago":"maawa {n} akapfuura","{n} day ago":"zuva {n} rakapfuura","{n} days ago":"mazuva {n} akapfuura","Welcome":"Mauya / Titambire","Documents":"Magwaro","New piece":"Chinyorwa chitsva","Switch to dark mode":"Shandura kuenda ku-Dark Mode","Switch to light mode":"Shandura kuenda ku-Light Mode","Focus view":"Vanza","Open pieces":"Zvinyorwa zvakavhurwa","Formatting":"Kugadzirisa zvoga","Writing mode":"Manyorerwo","Auto-correct":"Kugadzirisa zvoga","Scene break":"Kumbomira kwechitiko","Insert section":"Isa chikamu","Text size":"Saizi yemavara","Undo":"Dzorera shure","Redo":"Ita zvakare","Find and replace":"Tsvaga nekutsiva","Close":"Vhara","Draft. Tap to mark as finished":"Chisina kupedziswa. Dzvanya kuratidza kuti chakapedziswa","Finished. Tap to mark as draft":"Chakapedziswa. Dzvanya kuratidza sechisina kupedziswa","Rename":"Ipa rimwe zita","Delete":"Bvisa","Close tab":"Vhara tebhu","Remove":"Bvisa","AfroWriter logo":"Rogo yeAfroWriter","Hi, welcome to AfroWriter.":"Mhoro, AfroWriter inokuchingamidza.","Which language do you prefer?":"Unofarira mutauro upi?","A free, offline writing app.":"App yemahara, inoshanda pasina indaneti.","Hi, welcome to AfroWriter":"Mhoro, AfroWriter inokuchingamidza","What are you writing today?":"Uri kunyora chii nhasi?","Language":"Mutauro","Song shapes":"Maumbirwo enziyo","Sections":"Zvikamu","Auto":"Auto","Auto-correct":"Kugadzirisa zvoga"}};
 function trs(s){
   if(UI==='en'||typeof s!=='string'||!s)return s;const d=DICT[UI];if(!d)return s;
   if(d[s]!=null)return d[s];
@@ -562,10 +571,12 @@ ed.addEventListener('input',queue);title.addEventListener('input',queue);
 ed.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(t);save()}});
 addEventListener('pagehide',()=>{clearTimeout(t);save()});
-document.addEventListener('mousedown',e=>{if(e.target.closest('#bar,#editrow,#moremenu')&&!/^(SELECT|OPTION|INPUT)$/.test(e.target.tagName))e.preventDefault()});
-document.addEventListener('click',e=>{if(!e.target.closest('#bar,#editrow,#moremenu'))return;
+document.addEventListener('mousedown',e=>{if(e.target.closest('#bar,#editrow,#moremenu,#toolmenu')&&!/^(SELECT|OPTION|INPUT)$/.test(e.target.tagName))e.preventDefault()});
+document.addEventListener('click',e=>{if(!e.target.closest('#bar,#editrow,#moremenu,#toolmenu'))return;
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='toolbtn'||b.id==='editbtn')return;
   const a=b.dataset.a;
+  if(b.closest('#toolmenu')&&a!=='auto'&&a!=='center')setTools(false);
   if(a==='more'){setMore(!document.body.classList.contains('more-open'));return}
   if(a==='snip'){setMore(false);openSide(a);return}
   if(b.dataset.sec){insertSection(b.dataset.sec);return}
@@ -667,7 +678,7 @@ tb.addEventListener('click',()=>{P.theme=isDark()?'light':'dark';apply()});
 fs.addEventListener('change',()=>{P.f=fs.value;apply()});
 tfs.addEventListener('change',()=>{P.tf=tfs.value;apply()});
 apply();
-function setMode(m,init){mode=m;document.body.dataset.mode=m;$('#mode').value=m;$('#studiotag').textContent=trs(m[0].toUpperCase()+m.slice(1));words();if(m==='journal'&&!init&&!ed.innerText.trim())insertToday();if(!init)queue()}
+function setMode(m,init){mode=m;document.body.dataset.mode=m;$('#mode').value=m;$('#toollbl').textContent=trs({prose:'Auto',poem:'Syllables',lyrics:'Sections',journal:'Today'}[m]||'Tools');setTools(false);words();if(m==='journal'&&!init&&!ed.innerText.trim())insertToday();if(!init)queue()}
 $('#mode').addEventListener('change',e=>setMode(e.target.value));
 $('#focus').addEventListener('click',e=>{const on=document.body.classList.toggle('focus');e.currentTarget.setAttribute('aria-pressed',on)});
 setMode(mode,true);renderTabs();paintState();
@@ -812,12 +823,15 @@ $('#picker').addEventListener('click',e=>{
 function restoreSel(){ed.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}}
 $('#list').addEventListener('change',e=>{const s=e.target;restoreSel();document.execCommand(s.value,false,null);s.selectedIndex=0;queue()});
 const ebtn=$('#editbtn');
-function setBar(o){document.body.classList.toggle('tb-open',o);ebtn.setAttribute('aria-expanded',o);if(!o)setMore(false)}
+function setBar(o){document.body.classList.toggle('tb-open',o);ebtn.setAttribute('aria-expanded',o);if(!o)setMore(false);else setTools(false)}
+function setTools(o){document.body.classList.toggle('tools-open',o);$('#toolbtn').setAttribute('aria-expanded',o);if(o&&document.body.classList.contains('tb-open'))setBar(false)}
+$('#toolbtn').addEventListener('mousedown',e=>e.preventDefault());
+$('#toolbtn').onclick=()=>setTools(!document.body.classList.contains('tools-open'));
 function setMore(o){document.body.classList.toggle('more-open',o);$('#morebtn').setAttribute('aria-expanded',o)}
 ebtn.addEventListener('mousedown',e=>e.preventDefault());
 ebtn.onclick=()=>setBar(!document.body.classList.contains('tb-open'));
 const TYPING=new Set(['insertText','insertCompositionText','insertLineBreak','insertParagraph','insertFromPaste','deleteContentBackward','deleteContentForward','deleteWordBackward']);
-ed.addEventListener('beforeinput',e=>{if(TYPING.has(e.inputType)&&document.body.classList.contains('tb-open'))setBar(false)});
+ed.addEventListener('beforeinput',e=>{if(!TYPING.has(e.inputType))return;if(document.body.classList.contains('tb-open'))setBar(false);if(document.body.classList.contains('tools-open'))setTools(false)});
 title.addEventListener('input',()=>{if(document.body.classList.contains('tb-open'))setBar(false)});
 
 /* ---------- Journal ---------- */
@@ -831,14 +845,14 @@ function insertToday(){
   const r=document.createRange();r.setStart(nx,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);
   nx.scrollIntoView({block:'center'});queue();return el
 }
-$('#mood').addEventListener('change',e=>{const s=e.target,v=s.value;s.selectedIndex=0;restoreSel();
+$('#mood').addEventListener('change',e=>{const s=e.target,v=s.value;s.selectedIndex=0;setTools(false);restoreSel();
   let n=getSelection().anchorNode;while(n&&n.parentNode!==ed)n=n.parentNode;
   let jd=null;for(let x=n;x;x=x.previousSibling){if(x.classList&&x.classList.contains('jd')){jd=x;break}}
   if(!jd)jd=insertToday();
   jd.querySelectorAll('.mood').forEach(m=>m.remove());
   const m=document.createElement('span');m.className='mood';m.textContent=' '+v;jd.append(m);queue()});
 function insertSection(v){restoreSel();document.execCommand('insertHTML',false,'<div class="sec">'+esc(trs(v))+'</div><div><br></div>');queue()}
-$('#sec').addEventListener('change',e=>{const v=e.target.value;e.target.selectedIndex=0;insertSection(v)});
+$('#sec').addEventListener('change',e=>{const v=e.target.value;e.target.selectedIndex=0;setTools(false);insertSection(v)});
 
 /* ---------- Typing helpers: auto-correct, and clean new lines after labels ---------- */
 function blockOf(r){let n=r.startContainer;if(n===ed)return null;while(n&&n.parentNode!==ed)n=n.parentNode;return n}
@@ -1019,6 +1033,7 @@ document.addEventListener('keydown',e=>{
     if(!$('#docs').hidden){closeDocs();return}
     if(!$('#picker').hidden){if(!launching)$('#picker').hidden=true;return}
     if(!$('#findbar').hidden){$('#findbar').hidden=true;return}
+    if(document.body.classList.contains('tools-open')){setTools(false);return}
     if(document.body.classList.contains('more-open')){setMore(false);return}
     return
   }
