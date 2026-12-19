@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="author" content="Last Dulani">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2b2a6b" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2b2a6b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1c0654" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c0654" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="AfroWriter">
 <title>AfroWriter</title>
 <link rel="manifest" href="manifest.json">
@@ -25,9 +25,9 @@
 @font-face{font-family:Outfit;src:url(fonts/outfit-700.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Plus Jakarta Sans";src:url(fonts/jakarta-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Plus Jakarta Sans";src:url(fonts/jakarta-700.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
-:root{--splash:#f2f1fb;--glowc:43,42,107;--ef:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--tf:Gelasio,Georgia,'Iowan Old Style',serif;--brand:#2b2a6b;--pop:#d93a73;--paper:#fcfcff;--ink:#1c1d33;--mute:#6a6d8c;--line:#dcdeee;--bg:#e9eaf4}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--splash:#15162b;--glowc:190,180,255;--paper:#1a1c2e;--ink:#e9eaf5;--mute:#a0a4c4;--line:#2b2e48;--bg:#11121f}}
-:root[data-theme=dark]{--splash:#15162b;--glowc:190,180,255;--paper:#1a1c2e;--ink:#e9eaf5;--mute:#a0a4c4;--line:#2b2e48;--bg:#11121f}
+:root{--ef:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--tf:Gelasio,Georgia,'Iowan Old Style',serif;--brand:#1c0654;--pop:#d93a73;--paper:#fcfcff;--ink:#1c1d33;--mute:#6a6d8c;--line:#dcdeee;--bg:#e9eaf4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1a1c2e;--ink:#e9eaf5;--mute:#a0a4c4;--line:#2b2e48;--bg:#11121f}}
+:root[data-theme=dark]{--paper:#1a1c2e;--ink:#e9eaf5;--mute:#a0a4c4;--line:#2b2e48;--bg:#11121f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 #theme,#focus,#docsbtn{background:none;border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:8px;width:34px;height:30px;display:grid;place-items:center;padding:0}
 #theme svg,#focus svg,#docsbtn svg{width:18px;height:18px}#focus[aria-pressed=true]{background:var(--pop);border-color:var(--pop)}#theme:focus-visible,#focus:focus-visible,#docsbtn:focus-visible{outline:2px solid var(--pop);outline-offset:1px}
@@ -52,7 +52,7 @@ main{flex:1;overflow-y:auto;padding:14px 10px calc(14px + env(safe-area-inset-bo
 .page{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:4px;min-height:100%;padding:22px 20px}
 #title{width:100%;border:0;background:none;color:var(--ink);font-weight:700;font-size:26px;line-height:1.25;font-family:var(--tf);outline:none;padding:0 0 10px;border-bottom:3px solid var(--pop);margin-bottom:14px}
 #ed{outline:none;min-height:50vh;word-wrap:break-word;font-family:var(--ef);font-size:var(--es,17px)}
-#font,#styles,#size,#mode,#exp,#list,#case,#sec,#mood,#elem{flex:none;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:14px system-ui,sans-serif;padding:0 6px}
+#font,#styles,#size,#mode,#exp,#list,#sec,#mood{flex:none;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:14px system-ui,sans-serif;padding:0 6px}
 #ed:empty:before{content:attr(data-ph);color:var(--mute)}
 #ed h1,#ed h2,#ed h3,#ed h4{font-family:var(--tf)}
 #ed h1{font-size:1.4em;line-height:1.3;margin:1em 0 .3em}
@@ -68,8 +68,6 @@ body[data-mode=prose] #ed div,body[data-mode=prose] #ed p{text-indent:1.5em;marg
 body[data-mode=poem] #ed,body[data-mode=lyrics] #ed{white-space:pre-wrap;line-height:1.5}
 body[data-mode=poem] #ed div,body[data-mode=poem] #ed p,body[data-mode=lyrics] #ed div,body[data-mode=lyrics] #ed p{margin:0}
 body[data-mode=poem] .page{max-width:560px}
-body[data-mode=essay] #ed div,body[data-mode=essay] #ed p{line-height:1.8;margin:0 0 .9em}
-body.dbl[data-mode=essay] #ed div,body.dbl[data-mode=essay] #ed p{line-height:2.3}
 #bar button[aria-pressed=true]{background:var(--pop);color:#fff}
 #ed .sec{font-family:system-ui,sans-serif;font-weight:700;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--pop);margin:1em 0 .2em;text-indent:0}
 #docs,#side{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 59px) 0 0 0;background:#0006;z-index:10;display:flex;justify-content:flex-end;align-items:flex-start}
@@ -103,24 +101,24 @@ footer{display:flex;justify-content:center;align-items:center;gap:10px}
 .flt{display:flex;gap:6px;padding:8px 14px 2px}
 .flt button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13px}
 .flt button.on{background:var(--brand);border-color:var(--brand);color:#fff}
-#splash{position:fixed;inset:0;z-index:20;background:var(--splash);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(80px + env(safe-area-inset-bottom,0px));text-align:center;font-family:system-ui,sans-serif;transition:opacity .45s}
-.sp-glow{position:relative;display:grid;place-items:center;width:270px;height:270px;margin-bottom:4px}
-.sp-glow:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(var(--glowc),.2) 0%,rgba(var(--glowc),.07) 48%,transparent 72%)}
-.sp-glow:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(var(--glowc),.08)}
-.sp-logo{position:relative;border-radius:30px;box-shadow:0 18px 44px rgba(var(--glowc),.38)}
-.sp-name{font-size:clamp(24px,8.6vw,38px);font-weight:300;letter-spacing:.22em;margin:0 0 18px;padding-left:.22em}
-#splash .tag{font-style:normal;font-size:clamp(17px,5.4vw,22px);line-height:1.45;opacity:.85;margin:0 0 26px}
-#splash .dev{font-size:14.5px;color:var(--mute)}
-#splash .kw{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));font-size:11px;letter-spacing:.3em;color:var(--mute);padding-left:.3em}
-@keyframes spIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:no-preference){.sp-glow{animation:spIn .7s ease both}.sp-name{animation:spIn .7s .15s ease both}#splash .tag{animation:spIn .7s .3s ease both}#splash .dev,#splash .kw{animation:spIn .7s .45s ease both}}
-#splash.out{opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){#splash{transition:none}}
+#splash,#cfs{position:fixed;inset:0;z-index:20;background:#1c0654;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(60px + env(safe-area-inset-bottom,0px));text-align:center;font-family:system-ui,sans-serif;transition:opacity .35s}
+#cfs{z-index:21}
+.sp-logo{border-radius:30px;margin-bottom:26px}
+.sp-name{font-size:clamp(34px,11vw,48px);font-weight:800;letter-spacing:-.01em;line-height:1;margin:0 0 22px}
+.sp-name i{font-style:normal;color:var(--pop)}
+#splash .dev{font-size:14px;color:rgba(255,255,255,.6)}
+#cfs img{max-width:68vw;max-height:40vh;object-fit:contain}
+#cfs .cfs-word{font-size:clamp(20px,6.4vw,28px);font-weight:300;letter-spacing:.18em;line-height:1.5;text-transform:uppercase}
+#cfs .cfs-word b{display:block;font-weight:800;letter-spacing:.08em}
+@keyframes spIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.sp-logo{animation:spIn .5s ease both}.sp-name{animation:spIn .5s .1s ease both}#splash .dev{animation:spIn .5s .2s ease both}#cfs>*{animation:spIn .45s ease both}}
+#splash.out,#cfs.out{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#splash,#cfs{transition:none}}
 .credit{padding:10px 14px;font-size:12px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
 .lab{flex:none;display:flex;align-items:center;gap:2px;height:38px;border:1px solid var(--line);border-radius:8px;padding-left:9px;background:var(--paper);font:700 11px system-ui,sans-serif;letter-spacing:.08em;color:var(--mute)}
 .lab #lang{border:0;background:var(--paper);height:100%;font-weight:600}
 .lab #font,.lab #tfont{border:0;background:var(--paper);height:100%;font-weight:600;width:auto;max-width:150px}
-.lab #mode{border:0;background:var(--paper);height:100%;font-weight:600}
+#mode{color:var(--pop);font-weight:700;border-color:var(--pop)}
 select option{background:var(--paper);color:var(--ink)}
 #bar svg{display:block}
 #picker{position:fixed;inset:0;z-index:15;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif}
@@ -144,7 +142,7 @@ select option{background:var(--paper);color:var(--ink)}
 #pkback[hidden]{display:none}
 #pkclose[hidden],.cards[hidden]{display:none}
 [data-for]{display:none}
-body[data-mode=prose] [data-for~=prose],body[data-mode=poem] [data-for~=poem],body[data-mode=lyrics] [data-for~=lyrics],body[data-mode=essay] [data-for~=essay],body[data-mode=journal] [data-for~=journal],body[data-mode=script] [data-for~=script]{display:block}
+body[data-mode=prose] [data-for~=prose],body[data-mode=poem] [data-for~=poem],body[data-mode=lyrics] [data-for~=lyrics],body[data-mode=journal] [data-for~=journal]{display:block}
 #saved{display:flex;align-items:center;gap:5px}
 #dot{width:7px;height:7px;border-radius:50%;background:#3fb68b;display:inline-block}
 #dot.busy{background:var(--pop)}#dot.bad{background:#d33}
@@ -155,14 +153,10 @@ footer{flex-wrap:wrap;row-gap:2px}
 #findbar input{flex:1 1 120px;min-width:0;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;font-size:14px}
 #findbar button{height:34px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);padding:0 10px;font-size:13px}
 body.focus #findbar{display:none}
-#thesis{margin:0 0 14px;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;font-family:system-ui,sans-serif}
-#thesis summary{cursor:pointer;font-size:13px;color:var(--mute);font-weight:600}
-#thesisbox{width:100%;margin-top:6px;border:0;background:none;color:var(--ink);font:15px/1.5 Georgia,serif;resize:vertical;outline:none}
 body[data-mode=prose] .page{padding-left:clamp(20px,6vw,56px)}
 #ed .sb{text-align:center;text-indent:0;color:var(--mute);letter-spacing:.4em;margin:1em 0}
 #ed .jd{font-family:system-ui,sans-serif;font-weight:700;color:var(--ink);border-left:4px solid var(--pop);padding-left:8px;margin:1.2em 0 .4em;text-indent:0}
 body.pc[data-mode=poem] #ed{text-align:center}
-#ed .ref{padding-left:2em;text-indent:-2em;margin:0 0 .5em}
 #sidebody{overflow-y:auto;padding:8px 12px 12px;font-family:system-ui,sans-serif;font-size:14px}
 .sl{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
 .sl b{min-width:28px;text-align:right;color:var(--pop)}
@@ -181,18 +175,8 @@ body.pc[data-mode=poem] #ed{text-align:center}
 .tocr{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 4px;border-bottom:1px solid var(--line);font:inherit}
 .tocr.l2{padding-left:18px}.tocr.l3{padding-left:32px}.tocr.l4{padding-left:46px}
 .tocr.l1{font-weight:700}
-body[data-mode=script] #ed{font-family:'Courier New',Courier,monospace;line-height:1.35}
-body[data-mode=script] .page{max-width:640px}
-#ed .s-h{font-weight:700;text-transform:uppercase;margin:1.4em 0 .6em}
-#ed .s-a{margin:0 0 .8em}
-#ed .s-c{text-transform:uppercase;padding-left:34%;margin:1em 0 0}
-#ed .s-d{padding:0 16% 0 18%;margin:0 0 .8em}
-#ed .s-p{padding:0 22% 0 28%;margin:0}
-#ed .s-p:before{content:"("}#ed .s-p:after{content:")"}
-#ed .s-t{text-align:right;text-transform:uppercase;margin:1em 0}
 .card[hidden]{display:none}
 .cards .card:last-child:nth-child(odd){grid-column:1/-1}
-@media(max-width:600px){#ed .s-c{padding-left:26%}#ed .s-d{padding:0 8% 0 12%}#ed .s-p{padding:0 14% 0 20%}}
 @media(max-width:600px){
 #tabs:has(.tab:only-of-type){display:none}
 main{padding:0 0 calc(10px + env(safe-area-inset-bottom))}
@@ -201,8 +185,8 @@ main{padding:0 0 calc(10px + env(safe-area-inset-bottom))}
 #bar{flex-wrap:wrap;overflow:visible;padding:4px 6px;gap:2px 4px}
 #bar .sep{display:none}
 #bar button{height:34px;min-width:34px;padding:0 8px}
-#font,#styles,#size,#mode,#exp,#list,#case,#sec,#mood,#elem{height:34px;font-size:13px;padding:0 2px 0 5px}
-#elem{width:112px}#sec{width:84px}#mood{width:72px}#mode{width:78px}#styles{width:80px}#list{width:58px}#font{width:118px}#tfont{width:98px}#size{width:50px}#case{width:52px}#exp{width:70px}
+#font,#styles,#size,#mode,#exp,#list,#sec,#mood{height:34px;font-size:13px;padding:0 2px 0 5px}
+#sec{width:84px}#mood{width:72px}#mode{width:78px}#styles{width:80px}#list{width:58px}#font{width:118px}#tfont{width:98px}#size{width:50px}#exp{width:70px}
 .lab{height:34px}
 #bar button{min-width:36px}
 #bar button{padding:0 6px;min-width:32px}
@@ -217,7 +201,7 @@ main{padding:0 0 calc(10px + env(safe-area-inset-bottom))}
 .st:active,.st[aria-pressed=true]{background:var(--pop);border-color:var(--pop);color:#fff}
 #editrow select.st,#moremenu select{height:40px;padding:0 10px}
 body[data-ui]:not([data-ui=en]) #bar select,body[data-ui]:not([data-ui=en]) #moremenu select{width:auto;max-width:176px}
-#moremenu #size,#moremenu #case,#moremenu #exp{width:auto;min-width:76px}
+#moremenu #size,#moremenu #exp{width:auto;min-width:76px}
 #editbtn{display:none;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13px;flex:none}
 #editbtn .chev{transition:transform .25s}
 #editbtn[aria-expanded=true]{background:var(--pop);border-color:var(--pop);color:#fff}
@@ -241,17 +225,14 @@ body[data-mode=prose] .page{background-image:linear-gradient(rgba(255,176,64,.07
 body[data-mode=poem] .page{background-image:linear-gradient(rgba(150,110,255,.09),rgba(150,110,255,.03))}
 body[data-mode=poem] #title{text-align:center}
 body[data-mode=poem] #ed{line-height:2}
-body[data-mode=lyrics] .page{background-image:linear-gradient(rgba(18,12,58,.95),rgba(18,12,58,.95));border-color:#3a3478}
+body[data-mode=lyrics] .page{background-image:linear-gradient(#1c0654,#1c0654);border-color:#3a3478}
 body[data-mode=lyrics] #title,body[data-mode=lyrics] #ed{color:#f1efff;caret-color:#ff7aa8}
 body[data-mode=lyrics] #ed:empty:before{color:#a9a4d6}
 body[data-mode=lyrics] #ed .sec{color:#ff7aa8}
-body[data-mode=essay] .page{border-left:4px solid var(--pop)}
 body[data-mode=journal] .page{background-image:linear-gradient(rgba(255,215,140,.10),rgba(255,215,140,.10))}
 body[data-mode=journal] #ed{line-height:32px;background-image:repeating-linear-gradient(transparent 0,transparent 31px,rgba(130,130,200,.2) 31px,rgba(130,130,200,.2) 32px);background-attachment:local}
 body[data-mode=journal] #ed div,body[data-mode=journal] #ed p{margin:0;line-height:32px}
 body[data-mode=journal] #ed .jd{margin:0}
-body[data-mode=script] .page{border-left:1px dashed var(--line)}
-body.tw .page{padding-bottom:45vh}
 body{padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:40}
 @supports (-webkit-touch-callout:none){
@@ -262,24 +243,15 @@ header{padding-top:26px}
 .srow{display:flex;gap:6px}
 .srow button{flex:1;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;height:34px;font-size:13px}
 .snote{font-size:11.5px;color:var(--mute);margin:6px 2px 0}
-.gbar{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin:6px 0}
-.gbar i{display:block;height:100%;background:var(--pop);border-radius:99px}
-.gstat{display:flex;gap:8px;margin:12px 0 4px}
-.gstat div{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:11.5px;color:var(--mute)}
-.gstat b{display:block;font-size:22px;color:var(--ink)}
-.gweek{display:flex;gap:6px;align-items:flex-end;height:96px;margin:6px 0 4px}
-.gweek div{flex:1;text-align:center;font-size:11px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
-.gweek i{display:block;width:100%;background:var(--line);border-radius:6px 6px 0 0}
-.gweek .today i{background:var(--pop)}
-#count,#saved{cursor:pointer}
+#saved{cursor:pointer}
 @media print{
 .safe{display:none!important}
 body::before{display:none}
-#editrow,#moremenu,#picker,#thesis,#findbar,#side{display:none!important}
+#editrow,#moremenu,#picker,#findbar,#side{display:none!important}
 body .page{background-image:none!important}
 body[data-mode=lyrics] #title,body[data-mode=lyrics] #ed,body[data-mode=lyrics] #ed .sec{color:#000!important}
 body[data-mode=journal] #ed{background-image:none!important}
-#splash{display:none!important}
+#splash,#cfs{display:none!important}
 :root,:root:not([data-theme=light]),:root[data-theme=dark],:root[data-theme=light]{--paper:#fff;--ink:#000;--mute:#444;--line:#bbb;--bg:#fff;--pop:#444}
 header,#bar,#tabs,footer,#docs{display:none!important}
 html,body{height:auto;background:#fff;color:#000;padding:0}
@@ -315,39 +287,27 @@ main{overflow:visible;padding:0}
     <button class="st" data-for="lyrics" data-sec="Chorus">Chorus</button>
     <button class="st" data-for="lyrics" data-sec="Bridge">Bridge</button>
     <select class="st" data-for="lyrics" id="sec" aria-label="Other song sections"><option value="" selected disabled hidden>Other</option><option>Intro</option><option>Pre-Chorus</option><option>Hook</option><option>Interlude</option><option>Outro</option><option>Instrumental Break</option></select>
-    <button class="st" data-for="script" data-line="h">Scene</button>
-    <button class="st" data-for="script" data-line="c">Character</button>
-    <button class="st" data-for="script" data-line="d">Dialogue</button>
-    <select class="st" data-for="script" id="elem" aria-label="Line type"><option value="" selected disabled hidden>Line type</option><option value="h">Scene Heading</option><option value="a">Action</option><option value="c">Character</option><option value="d">Dialogue</option><option value="p">Parenthetical</option><option value="t">Transition</option></select>
-    <button class="st" data-for="essay" data-a="refs">References</button>
-    <button class="st" data-for="essay" data-a="goal" aria-label="Set word goal">Goal</button>
-    <button class="st" data-for="essay" data-a="dbl" id="dbl" aria-pressed="false" aria-label="Double spacing">2&times;</button>
     <button class="st" data-for="journal" data-a="today">Today</button>
     <select class="st" data-for="journal" id="mood" aria-label="Mood"><option value="" selected disabled hidden>Mood</option><option value="&#128522;">&#128522; Happy</option><option value="&#128578;">&#128578; Good</option><option value="&#128528;">&#128528; Okay</option><option value="&#128577;">&#128577; Low</option><option value="&#128546;">&#128546; Sad</option></select>
-    <button class="st" data-for="prose essay" data-a="toc">Contents</button>
+    <button class="st" data-for="prose" data-a="toc">Contents</button>
     <button class="st" data-for="poem lyrics" data-a="syl">Syllables</button>
     <button class="st" data-for="journal" data-a="entries">Entries</button>
-    <button class="st" data-for="script" data-a="scenes">Scenes</button>
-    <button class="st" data-for="prose lyrics essay" data-a="snip">Snippets</button>
+    <button class="st" data-for="lyrics" data-a="snip">Song shapes</button>
   </div>
 </div>
 <div id="bar" role="toolbar" aria-label="Formatting">
-  <label class="lab"><span>MODE</span><select id="mode" aria-label="Writing mode">
+  <select id="mode" aria-label="Writing mode">
     <option value="prose">Prose</option>
     <option value="poem">Poem</option>
     <option value="lyrics">Lyrics</option>
-    <option value="essay">Essay</option>
     <option value="journal">Journal</option>
-    <option value="script">Script</option>
-  </select></label>
+  </select>
   <span class="sep"></span>
   <select id="styles" aria-label="Styles">
     <option value="" selected disabled hidden>Styles</option>
     <option value="p">Normal text</option>
     <option value="h1">Heading 1</option>
     <option value="h2">Heading 2</option>
-    <option value="h3">Heading 3</option>
-    <option value="h4">Heading 4</option>
   </select>
   <select id="list" aria-label="List">
     <option value="" selected disabled hidden>List</option>
@@ -390,14 +350,6 @@ main{overflow:visible;padding:0}
     <option value="32">32</option>
     <option value="36">36</option>
   </select>
-  <select id="case" aria-label="Change case">
-    <option value="" selected disabled hidden>Aa</option>
-    <option value="up">UPPERCASE</option>
-    <option value="lo">lowercase</option>
-    <option value="cap">Capitalise Each Word</option>
-  </select>
-  <button class="st" data-a="tw" id="twbtn" aria-pressed="false">Typewriter</button>
-  <button class="st" data-a="goals">Goals</button>
   <select id="exp" aria-label="Export">
     <option value="" selected disabled hidden>Export</option>
     <option value="pdf">PDF (print)</option>
@@ -407,7 +359,6 @@ main{overflow:visible;padding:0}
 <div id="findbar" hidden><input id="fq" placeholder="Find" aria-label="Find"><input id="fr" placeholder="Replace with" aria-label="Replace with"><button data-f="next">Next</button><button data-f="rep">Replace</button><button data-f="all">All</button><button data-f="x" aria-label="Close">&times;</button></div>
 <main>
   <div class="page">
-    <details id="thesis" data-for="essay"><summary>Thesis &amp; outline</summary><textarea id="thesisbox" rows="4" placeholder="Pin your thesis and main points here. They stay with this essay but are not part of the text."></textarea></details>
     <input id="title" placeholder="Untitled" aria-label="Title" autocomplete="off">
     <div id="ed" contenteditable="true" data-ph="Start writing here. Everything saves on your device." spellcheck="true"></div>
   </div>
@@ -424,21 +375,18 @@ main{overflow:visible;padding:0}
       <button class="card" data-m="prose"><b>Prose</b><span>Stories, chapters and long-form writing, laid out like a book page.</span></button>
       <button class="card" data-m="poem"><b>Poem</b><span>Keeps every line break exactly as you type it.</span></button>
       <button class="card" data-m="lyrics"><b>Lyrics</b><span>Songs, with Verse, Chorus and Bridge labels.</span></button>
-      <button class="card" data-m="essay"><b>Essay</b><span>Structured writing with a word goal and double spacing.</span></button>
       <button class="card" data-m="journal"><b>Journal</b><span>Daily entries with the date added for you, plus a mood tag.</span></button>
-      <button class="card" data-m="script"><b>Script</b><span>Screenplays and stage scripts, with scene headings and dialogue, in Courier.</span></button>
       <button class="card" data-m="last" id="lastcard" hidden><b>Take me to my last document</b><span id="lastinfo"></span></button>
     </div>
     <button id="pkback" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Language</span></button>
   </div>
 </div>
 <div id="side" hidden><div class="sheet" role="dialog"><div class="dh"><b id="sidetitle"></b><button id="sideclose" aria-label="Close">&times;</button></div><div id="sidebody"></div></div></div>
+<div id="cfs" aria-hidden="true"><img src="cfs-logo.png" alt="" onerror="this.remove();document.getElementById('cfsw').hidden=false"><div class="cfs-word" id="cfsw" hidden><b>Creative Foundation</b>Software</div></div>
 <div id="splash" aria-hidden="true">
-  <div class="sp-glow"><img class="sp-logo" src="logo-badge.png" alt="" width="132" height="132"></div>
-  <b class="sp-name">AFROWRITER</b>
-  <em class="tag">Build stronger.<br>Go further.</em>
+  <img class="sp-logo" src="logo-badge.png" alt="" width="132" height="132">
+  <b class="sp-name" data-u>Afro<i>Writer</i></b>
   <span class="dev">Developed by Last Dulani</span>
-  <small class="kw">STRENGTH &middot; STABILITY &middot; PROGRESS</small>
 </div>
 <div id="docs" hidden>
   <div class="sheet" role="dialog" aria-label="Documents">
@@ -450,7 +398,7 @@ main{overflow:visible;padding:0}
       <div class="snote" id="bkinfo"></div>
     </div>
     <input type="file" id="rfile" hidden>
-    <div class="credit">AfroWriter &middot; <span>Developed by Last Dulani</span> &middot; v23<br>Fonts: Gelasio, Cardo, Crimson Text, Outfit, Plus Jakarta Sans &middot; SIL Open Font License</div>
+    <div class="credit">AfroWriter &middot; <span>Developed by Last Dulani</span> &middot; v24<br>Fonts: Gelasio, Cardo, Crimson Text, Outfit, Plus Jakarta Sans &middot; SIL Open Font License</div>
   </div>
 </div>
 <script>
@@ -458,7 +406,7 @@ main{overflow:visible;padding:0}
 const $=s=>document.querySelector(s), ed=$('#ed'), title=$('#title'), st={set textContent(v){const w=trs(v);$('#status').textContent=w;$('#fstat').textContent=w;$('#dot').className=/Saving/.test(v)?'busy':/Could not/.test(v)?'bad':''},get textContent(){return $('#status').textContent}}, K='afrowriter:doc';
 /* ---------- Language: English and chiShona. Anything without a translation stays in English. ---------- */
 let UI='en';
-const DICT={sn:{"Developed by Last Dulani":"Yakagadzirwa naLast Dulani","Ready":"Ragadzirwa","New":"Idzva","My documents":"Magwaro angu","+ New piece":"+ Chinyorwa chitsva","All":"Zvese","Drafts":"Zvisina kupedziswa","Finished":"Zvakapedziswa","Draft":"Risina kupedziswa","Untitled":"Hapana zita","No pieces yet":"Hapana chati chanyorwa","{mode} · {status} · {n} words · {time}":"{mode} · {status} · mashoko {n} · {time}","What are you writing?":"Uri kunyora chii?","Prose":"Nyaya","Poem":"Nhetembo","Lyrics":"Nziyo","Essay":"Rondedzero","Journal":"Dhayari","Script":"Mutambo","Stories, chapters and long-form writing, laid out like a book page.":"Nyaya, zvitsauko nezvinyorwa zvakareba, zvakarongeka sepeji rebhuku.","Keeps every line break exactly as you type it.":"Inochengetedza mitsetse semanyorero aunoita.","Songs, with Verse, Chorus and Bridge labels.":"Nziyo, dziine zvikamu zve-Verse, Chorus neBridge.","Structured writing with a word goal and double spacing.":"Chinyorwa chine chinangwa chehuwandu hwemashoko uye nzvimbo yakapetwa kaviri pakati pemitsara.","Daily entries with the date added for you, plus a mood tag.":"Zvakanyorwa pazuva zvine zuva racho, pamwe nemanzwiro ako.","Screenplays and stage scripts, with scene headings and dialogue, in Courier.":"Mitsara yemutambo neyechiratidziro, ine misoro yezviitiko nenhaurirano, mumavara eCourier.","Take me to my last document":"Ndiendese kugwaro rangu rekupedzisira","Mode":"Maitiro (Mode)","Format":"Gadzirisa","Styles":"Mhando dzekunyora","Normal text":"Chinyorwa chakajairika","Heading 1":"Musoro 1","Heading 2":"Musoro 2","Heading 3":"Musoro 3","Heading 4":"Musoro 4","List":"Urongwa","Bulleted list":"Urongwa hune zviratidzo","Numbered list":"Urongwa hune manhamba","Export":"Tumira","Contents":"Zviri mukati","Center":"Pakati","Syllables":"Chikamu chezwi","Section":"Chikamu","Verse":"Ndima","Pre-Chorus":"Nhanganyaya yeChorasi","Chorus":"Chorasi","Outro":"Mhedziso","Instrumental Break":"Panozorora vaimbi (Instrumental)","Goal":"Chinangwa","References":"Zvinyorwa zvakashandiswa","Thesis & outline":"Pfungwa guru nemagadzirwo","Pin your thesis and main points here. They stay with this essay but are not part of the text.":"Isa pfungwa dzako huru nemapoinzi pano. Zvinoramba zviri parondedzero iyi asi hazvisi zvimwe zvemashoko endima.","Today":"Nhasi","Mood":"Manzwiro","Happy":"Mufaro","Good":"Zvakanaka","Okay":"Zviri nani","Low":"Zvakadzikira","Sad":"Kusuwa","Entries":"Zvakanyorwa","Line type":"Mhando yemutsetse","Scene Heading":"Musoro weChiitiko","Action":"Chiitiko","Character":"Munhu","Dialogue":"Nhaurirano","Parenthetical":"Zviri mumakomboredzo (Parenthetical)","Transition":"Kuchinja kwechiitiko","Scenes":"Zviitiko","Find":"Tsvaga","Replace with":"Tsiva ne","Next":"Inotevera","Replace":"Tsiva","Start writing here. Everything saves on your device.":"Tanga kunyora pano. Zvese zvinochengetedzwa parunhare/komputa ino.","Saved":"Zvachengetedzwa","Saving...":"Zviri kuchengetedzwa...","Journal entries":"Zvakanyorwa muDiary","No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.":"Hapasati paane misoro. Shandisa Mhando dzekunyora kuwedzera Musoro 1 kusvikira ku4 kuti zvibude pano.","(empty heading)":"(musoro usina chinhu)","No scenes yet. Set a line to Scene Heading, like INT. KITCHEN - DAY.":"Hapasati pave nezviitiko. Isa mutsetse kuMusoro weChiitiko, senge INT. KITCHEN - DAY.","No entries yet. Tap Today to add one.":"Hapasati pave zvakanyorwa. Dzvanya Nhasi kuwedzera chinyorwa.","English":"Chirungu","Shona / Chewa":"chiShona / chiChewa","{n} line":"mutsetse {n}","{n} lines":"mitsetse {n}","Write a few lines and their syllable counts will show here.":"Nyora mitsetse mishoma, huwandu hwezvipandeko huchabuda pano.","Counts are estimates. English uses common spelling rules; Shona and Chewa count vowels.":"Huwandu ifungidziro chete. Chirungu chine mitemo yekuspera; chiShona nechiChewa zvinoverenga zvakandwa (vowels).","Book":"Bhuku","Journal article":"Chinyorwa chemuGwaro","Website":"Dande Mutande (Website)","Author(s): Surname, I.; Surname, I.":"Muimbi/Munyori: Zita Remhuri, I.; Zita Remhuri, I.","Year":"Gore","Title":"Musoro","Publisher, journal or website name":"Mutsikisi, gwaro kana zita reDande Mutande","Volume(issue), pages (articles)":"Vhoriyumu(Nyaya), maseji (zvinyorwa)","Link (websites)":"Link (mawebsite)","Add source":"Wedzera kwakabva mashoko","Your sources":"Kwakabva mashoko ako","No sources yet.":"Hapasati pave nekwakabva mashoko.","Cite":"Nanga kwakabva mashoko (Cite)","Insert reference list at cursor":"Isa urongwa hwekwakabva mashoko pane cursor","Could not save: storage full or blocked":"Yakundikana kuchengeta: ndawo yazara kana kuvharwa","Word file ready":"Gwaro reWord ragadzirwa","Select some text first":"Tanga wasarudza zvimwe zvinyorwa","Not found":"Hazvisati zvawanikwa","{n} replaced":"{n} zvatsiviwa","Add an author and a title":"Wedzera munyori nemusoro","Word goal (0 to clear)":"Chinangwa chemashoko (0 kubvisa)","Rename this piece":"Shandura zita rechinyorwa ichi","Delete \"{title}\" from this device? This cannot be undone.":"Bvisa \"{title}\" pafoni/komputa ino? Izvi hazvigoni kudzorerwa kumashure.","{n} word":"shoko {n}","{n} words":"mashoko {n}","{n} / {goal} words":"mashoko {n} / {goal}","{n} words · {c} chars · {m} min read · {s} words/sentence":"mashoko {n} · mavara {c} · maminitsi {m} ekuverenga · mashoko {s}/pamutsetse","~{n} page · {w} words":"~peji {n} · mashoko {w}","~{n} pages · {w} words":"~mapeji {n} · mashoko {w}","just now":"iye zvino","{n} min ago":"maminitsi {n} akapfuura","{n} h ago":"maawa {n} akapfuura","{n} day ago":"zuva {n} rakapfuura","{n} days ago":"mazuva {n} akapfuura","Available at:":"Inowanikwa pa:","Accessed:":"Zvawanikwa pazuva ra:","n.d.":"n.d. (pausina zuva)","and":"uye","Anon":"Zvisina zita","Welcome":"Mauya / Titambire","Documents":"Magwaro","New piece":"Chinyorwa chitsva","Switch to dark mode":"Shandura kuenda ku-Dark Mode","Switch to light mode":"Shandura kuenda ku-Light Mode","Focus view":"Vanza","Open pieces":"Zvinyorwa zvakavhurwa","Formatting":"Kugadzirisa zvoga","Writing mode":"Manyorerwo","Auto-correct":"Kugadzirisa zvoga","Scene break":"Kumbomira kwechitiko","Insert section":"Isa chikamu","Set word goal":"Isa chinangwa chemashoko","Double spacing":"Mikaha miviri yekunyora","Text size":"Saizi yemavara","Change case":"Shandura mavara","Undo":"Dzorera shure","Redo":"Ita zvakare","Find and replace":"Tsvaga nekutsiva","Close":"Vhara","Draft. Tap to mark as finished":"Chisina kupedziswa. Dzvanya kuratidza kuti chakapedziswa","Finished. Tap to mark as draft":"Chakapedziswa. Dzvanya kuratidza sechisina kupedziswa","Rename":"Ipa rimwe zita","Delete":"Bvisa","Close tab":"Vhara tebhu","Remove":"Bvisa","AfroWriter logo":"Rogo yeAfroWriter","Hi, welcome to AfroWriter.":"Mhoro, AfroWriter inokuchingamidza.","Which language do you prefer?":"Unofarira mutauro upi?","A free, offline writing app.":"App yemahara, inoshanda pasina indaneti.","Hi, welcome to AfroWriter":"Mhoro, AfroWriter inokuchingamidza","What are you writing today?":"Uri kunyora chii nhasi?","Language":"Mutauro"}};
+const DICT={sn:{"Developed by Last Dulani":"Yakagadzirwa naLast Dulani","Ready":"Ragadzirwa","New":"Idzva","My documents":"Magwaro angu","+ New piece":"+ Chinyorwa chitsva","All":"Zvese","Drafts":"Zvisina kupedziswa","Finished":"Zvakapedziswa","Draft":"Risina kupedziswa","Untitled":"Hapana zita","No pieces yet":"Hapana chati chanyorwa","{mode} · {status} · {n} words · {time}":"{mode} · {status} · mashoko {n} · {time}","What are you writing?":"Uri kunyora chii?","Prose":"Nyaya","Poem":"Nhetembo","Lyrics":"Nziyo","Journal":"Dhayari","Stories, chapters and long-form writing, laid out like a book page.":"Nyaya, zvitsauko nezvinyorwa zvakareba, zvakarongeka sepeji rebhuku.","Keeps every line break exactly as you type it.":"Inochengetedza mitsetse semanyorero aunoita.","Songs, with Verse, Chorus and Bridge labels.":"Nziyo, dziine zvikamu zve-Verse, Chorus neBridge.","Daily entries with the date added for you, plus a mood tag.":"Zvakanyorwa pazuva zvine zuva racho, pamwe nemanzwiro ako.","Take me to my last document":"Ndiendese kugwaro rangu rekupedzisira","Mode":"Maitiro (Mode)","Format":"Gadzirisa","Styles":"Mhando dzekunyora","Normal text":"Chinyorwa chakajairika","Heading 1":"Musoro 1","Heading 2":"Musoro 2","List":"Urongwa","Bulleted list":"Urongwa hune zviratidzo","Numbered list":"Urongwa hune manhamba","Export":"Tumira","Contents":"Zviri mukati","Center":"Pakati","Syllables":"Chikamu chezwi","Section":"Chikamu","Verse":"Ndima","Pre-Chorus":"Nhanganyaya yeChorasi","Chorus":"Chorasi","Outro":"Mhedziso","Instrumental Break":"Panozorora vaimbi (Instrumental)","Today":"Nhasi","Mood":"Manzwiro","Happy":"Mufaro","Good":"Zvakanaka","Okay":"Zviri nani","Low":"Zvakadzikira","Sad":"Kusuwa","Entries":"Zvakanyorwa","Find":"Tsvaga","Replace with":"Tsiva ne","Next":"Inotevera","Replace":"Tsiva","Start writing here. Everything saves on your device.":"Tanga kunyora pano. Zvese zvinochengetedzwa parunhare/komputa ino.","Saved":"Zvachengetedzwa","Saving...":"Zviri kuchengetedzwa...","Journal entries":"Zvakanyorwa muDiary","No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.":"Hapasati paane misoro. Shandisa Mhando dzekunyora kuwedzera Musoro 1 kusvikira ku4 kuti zvibude pano.","(empty heading)":"(musoro usina chinhu)","No entries yet. Tap Today to add one.":"Hapasati pave zvakanyorwa. Dzvanya Nhasi kuwedzera chinyorwa.","English":"Chirungu","{n} line":"mutsetse {n}","{n} lines":"mitsetse {n}","Write a few lines and their syllable counts will show here.":"Nyora mitsetse mishoma, huwandu hwezvipandeko huchabuda pano.","Counts are estimates. English uses common spelling rules; Shona and Chewa count vowels.":"Huwandu ifungidziro chete. Chirungu chine mitemo yekuspera; chiShona nechiChewa zvinoverenga zvakandwa (vowels).","Title":"Musoro","Could not save: storage full or blocked":"Yakundikana kuchengeta: ndawo yazara kana kuvharwa","Word file ready":"Gwaro reWord ragadzirwa","Not found":"Hazvisati zvawanikwa","{n} replaced":"{n} zvatsiviwa","Rename this piece":"Shandura zita rechinyorwa ichi","Delete \"{title}\" from this device? This cannot be undone.":"Bvisa \"{title}\" pafoni/komputa ino? Izvi hazvigoni kudzorerwa kumashure.","{n} word":"shoko {n}","{n} words":"mashoko {n}","just now":"iye zvino","{n} min ago":"maminitsi {n} akapfuura","{n} h ago":"maawa {n} akapfuura","{n} day ago":"zuva {n} rakapfuura","{n} days ago":"mazuva {n} akapfuura","Welcome":"Mauya / Titambire","Documents":"Magwaro","New piece":"Chinyorwa chitsva","Switch to dark mode":"Shandura kuenda ku-Dark Mode","Switch to light mode":"Shandura kuenda ku-Light Mode","Focus view":"Vanza","Open pieces":"Zvinyorwa zvakavhurwa","Formatting":"Kugadzirisa zvoga","Writing mode":"Manyorerwo","Auto-correct":"Kugadzirisa zvoga","Scene break":"Kumbomira kwechitiko","Insert section":"Isa chikamu","Text size":"Saizi yemavara","Undo":"Dzorera shure","Redo":"Ita zvakare","Find and replace":"Tsvaga nekutsiva","Close":"Vhara","Draft. Tap to mark as finished":"Chisina kupedziswa. Dzvanya kuratidza kuti chakapedziswa","Finished. Tap to mark as draft":"Chakapedziswa. Dzvanya kuratidza sechisina kupedziswa","Rename":"Ipa rimwe zita","Delete":"Bvisa","Close tab":"Vhara tebhu","Remove":"Bvisa","AfroWriter logo":"Rogo yeAfroWriter","Hi, welcome to AfroWriter.":"Mhoro, AfroWriter inokuchingamidza.","Which language do you prefer?":"Unofarira mutauro upi?","A free, offline writing app.":"App yemahara, inoshanda pasina indaneti.","Hi, welcome to AfroWriter":"Mhoro, AfroWriter inokuchingamidza","What are you writing today?":"Uri kunyora chii nhasi?","Language":"Mutauro","Song shapes":"Maumbirwo enziyo"}};
 function trs(s){
   if(UI==='en'||typeof s!=='string'||!s)return s;const d=DICT[UI];if(!d)return s;
   if(d[s]!=null)return d[s];
@@ -499,21 +447,14 @@ function setUI(code){
   renderTabs();paintState();words();
 }
 
-let t,mode='prose',goal=0,dstate='draft',refs=[],launching=false;
-function words(){
-  const tx=ed.innerText,n=(tx.trim().match(/\S+/g)||[]).length,cnt=$('#count');
-  if(mode==='essay'&&goal)cnt.textContent=trf('{n} / {goal} words',{n:n,goal:goal});
-  else if(mode==='prose'&&n){const ch=tx.replace(/\n/g,'').length,sn=Math.max(1,(tx.match(/[.!?]+(\s|$)/g)||[]).length);cnt.textContent=trf('{n} words \u00b7 {c} chars \u00b7 {m} min read \u00b7 {s} words/sentence',{n:n,c:ch,m:Math.max(1,Math.round(n/230)),s:Math.round(n/sn)})}
-  else if(mode==='script'){let L=0;const W={h:60,a:60,c:35,d:35,p:25,t:60};[...ed.children].forEach(k=>{const m=String(k.className).match(/s-(\w)/),t=m?m[1]:'a',len=(k.textContent||'').trim().length;if(!len)return;L+=Math.ceil(len/W[t])+(t==='d'||t==='p'?0:1)});const pg=Math.max(1,Math.ceil(L/55));cnt.textContent=trf(pg===1?'~{n} page \u00b7 {w} words':'~{n} pages \u00b7 {w} words',{n:pg,w:n})}
-  else cnt.textContent=trf(n===1?'{n} word':'{n} words',{n:n});
-}
+let t,mode='prose',dstate='draft',launching=false;
+function words(){const n=(ed.innerText.trim().match(/\S+/g)||[]).length;$('#count').textContent=trf(n===1?'{n} word':'{n} words',{n:n})}
+const MODES=['prose','poem','lyrics','journal'];
 const LK='afrowriter:library',uid=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let lib={cur:null,docs:{}};
 
 /* ---------- Storage: an on-device database (IndexedDB). Nothing leaves this device. ---------- */
-const stats={days:{},goal:500},lastWC={};let statsDirty=false,session=0;
 function wordsIn(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').split(/\s+/).filter(Boolean).length}
-function trackWords(id,s){const n=wordsIn(s),p=lastWC[id];lastWC[id]=n;if(p==null)return;const d=n-p;if(d>0&&d<=400){const k=iso(new Date());stats.days[k]=(stats.days[k]||0)+d;session+=d;statsDirty=true}}
 let idb=null,useLS=false,flushing=false,again=false,pending=Promise.resolve(),metaFp='';
 const persisted={},lastSnap={},opened=new Set();
 const fp=d=>[d.at,d.t,d.m,d.g,d.s,d.o,JSON.stringify(d.r||[]),d.sc,d.c].join('|');
@@ -542,15 +483,14 @@ async function bootStore(){
       if(old&&old.docs){lib=old;Object.keys(lib.docs).forEach(id=>{lib.docs[id].id=id})}   /* bring across what older versions saved */
     }
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-    {const sv=await idbGet('meta','stats');if(sv){stats.days=sv.days||{};stats.goal=sv.goal||500}}
     purgeTrash();
   }catch(e){
     useLS=true;
-    try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.docs)lib=l;const sv=JSON.parse(localStorage.getItem('afrowriter:stats')||'null');if(sv){stats.days=sv.days||{};stats.goal=sv.goal||500}}catch(_){}
+    try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.docs)lib=l;}catch(_){}
   }
 }
 function flush(){
-  if(useLS){try{localStorage.setItem(LK,JSON.stringify(lib));localStorage.setItem('afrowriter:stats',JSON.stringify(stats));statsDirty=false;bufClear();return Promise.resolve()}catch(e){return Promise.reject(e)}}
+  if(useLS){try{localStorage.setItem(LK,JSON.stringify(lib));bufClear();return Promise.resolve()}catch(e){return Promise.reject(e)}}
   if(flushing){again=true;return pending}
   flushing=true;
   pending=(async()=>{
@@ -560,9 +500,8 @@ function flush(){
         for(const id of Object.keys(lib.docs)){const d=lib.docs[id];d.id=id;const f=fp(d);if(persisted[id]!==f)puts.push([id,d,f])}
         for(const id of Object.keys(persisted))if(!lib.docs[id])dels.push(id);
         const mf=(lib.cur||'')+'|'+(lib.open||[]).join(',');
-        if(puts.length||dels.length||mf!==metaFp||statsDirty){
-          const sd=statsDirty;statsDirty=false;
-          try{await idbRun(['docs','meta'],x=>{const ds=x.objectStore('docs');puts.forEach(([id,d])=>ds.put(d));dels.forEach(id=>ds.delete(id));x.objectStore('meta').put({k:'state',cur:lib.cur,open:lib.open});if(sd)x.objectStore('meta').put({k:'stats',days:stats.days,goal:stats.goal})})}catch(e){if(sd)statsDirty=true;throw e}
+        if(puts.length||dels.length||mf!==metaFp){
+          await idbRun(['docs','meta'],x=>{const ds=x.objectStore('docs');puts.forEach(([id,d])=>ds.put(d));dels.forEach(id=>ds.delete(id));x.objectStore('meta').put({k:'state',cur:lib.cur,open:lib.open})});
           puts.forEach(([id,,f])=>{persisted[id]=f});dels.forEach(id=>{delete persisted[id]});metaFp=mf;
         }
       }while(again);
@@ -590,18 +529,18 @@ async function purgeTrash(){try{const all=await idbAll('trash'),old=all.filter(x
 function getCaret(){const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return null;const r=document.createRange();r.selectNodeContents(ed);r.setEnd(s.anchorNode,s.anchorOffset);return r.toString().length}
 function setCaret(off){const w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let n,acc=0;while((n=w.nextNode())){const l=n.nodeValue.length;if(acc+l>=off){const r=document.createRange();r.setStart(n,off-acc);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);return}acc+=l}}
 function restoreView(d){requestAnimationFrame(()=>{$('main').scrollTop=(d&&d.sc)||0;if(d&&d.c)setCaret(d.c)})}
-const dkey=x=>[x.t,x.h,x.m,x.g,x.s,JSON.stringify(x.r||[]),x.o||''].join('\u0001');
-function snap(){const o={t:title.value,h:cleanHtml(ed.innerHTML),m:mode,g:goal,s:dstate,r:refs,o:$('#thesisbox').value,sc:$('main').scrollTop},c=getCaret();if(c!=null)o.c=c;return o}
+const dkey=x=>[x.t,x.h,x.m,x.s].join('\u0001');
+function snap(){const o={t:title.value,h:cleanHtml(ed.innerHTML),m:mode,s:dstate,sc:$('main').scrollTop},c=getCaret();if(c!=null)o.c=c;return o}
 function save(){
   try{
     const s=snap(),o=lib.docs[lib.cur];
-    if(o){const same=dkey(o)===dkey(s);lib.docs[lib.cur]=Object.assign({},o,s,{id:lib.cur,at:same?o.at:Date.now()});if(!same){autoSnap(lib.cur);trackWords(lib.cur,lib.docs[lib.cur].h)}}
+    if(o){const same=dkey(o)===dkey(s);lib.docs[lib.cur]=Object.assign({},o,s,{id:lib.cur,at:same?o.at:Date.now()});if(!same)autoSnap(lib.cur)}
     bufWrite();
     flush().then(()=>{st.textContent='Saved'}).catch(()=>{st.textContent='Could not save: storage full or blocked'});
   }catch(e){st.textContent='Could not save: storage full or blocked'}
 }
-function blank(m){return{t:'',h:'',m:m||'prose',g:0,s:'draft',r:[],o:'',at:Date.now()}}
-function loadDoc(id){const d=lib.docs[id];lib.cur=id;lastWC[id]=wordsIn(d.h);title.value=d.t||'';ed.innerHTML=d.h||'';mode=d.m||'prose';goal=d.g||0;dstate=d.s||'draft';refs=d.r||[];$('#thesisbox').value=d.o||'';$('#thesis').open=!!d.o}
+function blank(m){return{t:'',h:'',m:m||'prose',s:'draft',at:Date.now()}}
+function loadDoc(id){const d=lib.docs[id];lib.cur=id;title.value=d.t||'';ed.innerHTML=d.h||'';mode=MODES.includes(d.m)?d.m:'prose';d.m=mode;dstate=d.s||'draft'}
 function queue(){st.textContent='Saving...';words();updTab();clearTimeout(t);t=setTimeout(save,600)}
 await bootStore();
 let recovered=false;
@@ -615,6 +554,7 @@ if(!lib.docs[lib.cur]){
   else{let d=null;try{d=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
     const id=uid();lib.docs[id]=d?Object.assign(blank(),d):blank();lib.cur=id}
 }
+Object.values(lib.docs).forEach(d=>{if(!MODES.includes(d.m))d.m='prose'});/* Essay and Script pieces carry on as Prose */
 if(!Array.isArray(lib.open))lib.open=[];lib.open=lib.open.filter(x=>lib.docs[x]);if(!lib.open.includes(lib.cur))lib.open.push(lib.cur);
 loadDoc(lib.cur);restoreView(lib.docs[lib.cur]);
 words();openSnap(lib.cur);flush().catch(()=>{});if(recovered)setTimeout(()=>{st.textContent='Recovered your latest changes'},700);if(useLS)setTimeout(()=>{st.textContent='Basic storage in use'},900);
@@ -627,18 +567,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('#bar,#editrow,#morem
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset.a;
   if(a==='more'){setMore(!document.body.classList.contains('more-open'));return}
-  if(a==='tw'){P.tw=!P.tw;apply();if(P.tw)typewriterScroll();return}
-  if(a==='goals'||a==='snip'){setMore(false);openSide(a);return}
+  if(a==='snip'){setMore(false);openSide(a);return}
   if(b.dataset.sec){insertSection(b.dataset.sec);return}
-  if(b.dataset.line){setLine(b.dataset.line);return}
   if(a==='auto'){P.auto=!P.auto;apply();return}
   if(a==='center'){P.center=!P.center;apply();return}
-  if(a==='toc'||a==='syl'||a==='refs'||a==='entries'||a==='scenes'){openSide(a);return}
+  if(a==='toc'||a==='syl'||a==='entries'){openSide(a);return}
   if(a==='today'){insertToday();queue();return}
   if(a==='find'){$('#findbar').hidden=false;$('#fq').focus();return}
   if(b.dataset.ins==='sb'){ed.focus();document.execCommand('insertHTML',false,'<div class="sb">* * *</div><div><br></div>');queue();return}
-  if(b.dataset.a==='goal'){const v=prompt(trs('Word goal (0 to clear)'),goal||'500');if(v!==null){goal=Math.max(0,parseInt(v)||0);words();queue()}return}
-  if(b.dataset.a==='dbl'){P.dbl=!P.dbl;apply();return}
   if(!b.dataset.c)return;
   ed.focus();document.execCommand(b.dataset.c,false,b.dataset.v||null);queue();
 });
@@ -647,10 +583,9 @@ function newPiece(){closeDocs();launching=false;showModes(false);$('#pktitle').t
 function makePiece(m){
   clearTimeout(t);save();
   const c=lib.docs[lib.cur];
-  if(c&&!c.t&&!ed.innerText.trim()){goal=0;refs=[];dstate='draft';$('#thesisbox').value='';$('#thesis').open=false;paintState();setMode(m)}
+  if(c&&!c.t&&!ed.innerText.trim()){dstate='draft';paintState();setMode(m)}
   else{const id=uid();lib.docs[id]=blank(m);openDoc(id)}
   if(m==='journal'&&!ed.innerText.trim())insertToday();
-  if(m==='script')seedScript();
   $('#picker').hidden=true;title.focus()
 }
 $('#newdoc').onclick=newPiece;
@@ -708,7 +643,7 @@ $('#styles').addEventListener('change',e=>{
   document.execCommand('formatBlock',false,sel.value);sel.selectedIndex=0;queue();
 });
 const PK='afrowriter:prefs',fs=$('#font'),tfs=$('#tfont');
-let P={f:fs.value,tf:tfs.value,ui:'en',s:17,auto:true,lang:'en',cs:'apa'};
+let P={f:fs.value,tf:tfs.value,ui:'en',s:17,auto:true,lang:'en'};
 try{P=Object.assign(P,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
 if(![...fs.options].some(o=>o.value===P.f))P.f=fs.options[0].value;
 if(![...tfs.options].some(o=>o.value===P.tf))P.tf=tfs.options[0].value;
@@ -717,7 +652,7 @@ function apply(){
   if([...fs.options].some(o=>o.value===P.f))fs.value=P.f;
   if([...tfs.options].some(o=>o.value===P.tf))tfs.value=P.tf;
   if(P.theme)document.documentElement.dataset.theme=P.theme;
-  document.body.classList.toggle('dbl',!!P.dbl);document.body.classList.toggle('pc',!!P.center);document.body.classList.toggle('tw',!!P.tw);{const tb=$('#twbtn');if(tb)tb.setAttribute('aria-pressed',!!P.tw)}$('#auto').setAttribute('aria-pressed',!!P.auto);$('#ctr').setAttribute('aria-pressed',!!P.center);const db=$('#dbl');if(db)db.setAttribute('aria-pressed',!!P.dbl);
+  document.body.classList.toggle('pc',!!P.center);$('#auto').setAttribute('aria-pressed',!!P.auto);$('#ctr').setAttribute('aria-pressed',!!P.center);
   if(typeof paintTheme==='function')paintTheme();
   const sz=$('#size');
   if(![...sz.options].some(o=>+o.value===P.s)){const o=new Option(P.s,P.s);const nx=[...sz.options].find(x=>+x.value>P.s);sz.add(o,nx||null)}
@@ -732,8 +667,7 @@ tb.addEventListener('click',()=>{P.theme=isDark()?'light':'dark';apply()});
 fs.addEventListener('change',()=>{P.f=fs.value;apply()});
 tfs.addEventListener('change',()=>{P.tf=tfs.value;apply()});
 apply();
-function seedScript(){if(ed.innerText.trim()||ed.querySelector('[class^=s-]'))return;ed.innerHTML='<div class="s-h"><br></div>';const d=ed.firstChild,r=document.createRange();r.setStart(d,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r)}
-function setMode(m,init){mode=m;document.body.dataset.mode=m;$('#mode').value=m;$('#studiotag').textContent={prose:'Manuscript',poem:'Verse',lyrics:'Songwriter',essay:'Study',journal:'Notebook',script:'Screenplay'}[m]||'';words();if(m==='journal'&&!init&&!ed.innerText.trim())insertToday();if(m==='script'&&!init)seedScript();if(!init)queue()}
+function setMode(m,init){mode=m;document.body.dataset.mode=m;$('#mode').value=m;$('#studiotag').textContent=trs(m[0].toUpperCase()+m.slice(1));words();if(m==='journal'&&!init&&!ed.innerText.trim())insertToday();if(!init)queue()}
 $('#mode').addEventListener('change',e=>setMode(e.target.value));
 $('#focus').addEventListener('click',e=>{const on=document.body.classList.toggle('focus');e.currentTarget.setAttribute('aria-pressed',on)});
 setMode(mode,true);renderTabs();paintState();
@@ -781,7 +715,7 @@ function wruns(node,fmt,out){
 const wpara=(inner,pp)=>'<w:p>'+(pp?'<w:pPr>'+pp+'</w:pPr>':'')+inner+'</w:p>';
 function wblock(n,f,out){if(n.childNodes.length===1&&n.childNodes[0].tagName==='BR')return;wruns(n,f,out)}
 function buildDocx(root,ttl,md,dbl,fam,tfam){
-  const sp=md==='essay'?(dbl?'<w:spacing w:after="0" w:line="480" w:lineRule="auto"/>':'<w:spacing w:after="160" w:line="360" w:lineRule="auto"/>'):md==='prose'?'<w:spacing w:after="0" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="360"/>':'<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>';
+  const sp=md==='prose'?'<w:spacing w:after="0" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="360"/>':'<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>';
   const out=[];let cur=[];
   if(ttl)out.push(wpara(wrun(ttl,{b:1,sz:44,fn:tfam}),'<w:spacing w:after="280"/>'));
   const flush=()=>{if(cur.length){out.push(wpara(cur.join(''),sp));cur=[]}};
@@ -792,29 +726,23 @@ function buildDocx(root,ttl,md,dbl,fam,tfam){
     const tg=n.tagName,r=[];
     if(/^H[1-4]$/.test(tg)){wblock(n,{b:1,i:tg==='H4'?1:0,sz:{H1:36,H2:30,H3:26,H4:24}[tg],fn:tfam},r);out.push(wpara(r.join(''),'<w:keepNext/><w:spacing w:before="240" w:after="80"/>'));return}
     if(tg==='UL'||tg==='OL'){let k=0;n.childNodes.forEach(li=>{if(li.tagName!=='LI')return;k++;const r2=[];wruns(li,{},r2);out.push(wpara(wrun(tg==='UL'?'\u2022\t':k+'.\t',{})+r2.join(''),'<w:tabs><w:tab w:val="left" w:pos="540"/></w:tabs><w:spacing w:after="40"/><w:ind w:left="540" w:hanging="360"/>'))});return}
-    const sm=String(n.className||'').match(/\bs-([hacdpt])\b/);
-    if(sm){const t=sm[1],up=(t==='h'||t==='c'||t==='t')?1:0;wblock(n,{up:up,b:t==='h'?1:0},r);let inner=r.join('');
-      if(t==='p')inner=wrun('(',{})+inner+wrun(')',{});
-      const pp={h:'<w:keepNext/><w:spacing w:before="280" w:after="140"/>',a:'<w:spacing w:before="0" w:after="160"/>',c:'<w:keepNext/><w:spacing w:before="200" w:after="0"/><w:ind w:left="3168"/>',d:'<w:spacing w:before="0" w:after="160"/><w:ind w:left="1440" w:right="1440"/>',p:'<w:keepNext/><w:spacing w:before="0" w:after="0"/><w:ind w:left="2160" w:right="2880"/>',t:'<w:spacing w:before="200" w:after="200"/><w:jc w:val="right"/>'}[t];
-      out.push(wpara(inner,pp));return}
     if(n.classList&&n.classList.contains('jd')){wblock(n,{b:1,sz:26},r);out.push(wpara(r.join(''),'<w:keepNext/><w:spacing w:before="280" w:after="80"/>'));return}
     if(n.classList&&n.classList.contains('sb')){out.push(wpara(wrun('* * *',{}),'<w:spacing w:before="200" w:after="200"/><w:jc w:val="center"/>'));return}
-    if(n.classList&&n.classList.contains('ref')){wblock(n,{},r);out.push(wpara(r.join(''),'<w:spacing w:after="80"/><w:ind w:left="720" w:hanging="720"/>'));return}
     if(n.classList&&n.classList.contains('sec')){wblock(n,{b:1,caps:1,color:'D93A73',sz:20},r);out.push(wpara(r.join(''),'<w:keepNext/><w:spacing w:before="240" w:after="60"/>'));return}
     wblock(n,{},r);out.push(wpara(r.join(''),sp))
   });
   flush();
   const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-  const pnTag=md==='script'?'hdr':'ftr',pnRef=md==='script'?'<w:headerReference w:type="default" r:id="rId3"/>':'<w:footerReference w:type="default" r:id="rId3"/>';
-  const pnXml=H+'<w:'+pnTag+' '+W+'><w:p><w:pPr><w:jc w:val="'+(md==='script'?'right':'center')+'"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'+(md==='script'?'<w:r><w:t>.</w:t></w:r>':'')+'</w:p></w:'+pnTag+'>';
+  const pnTag='ftr',pnRef='<w:footerReference w:type="default" r:id="rId3"/>';
+  const pnXml=H+'<w:'+pnTag+' '+W+'><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'+'</w:p></w:'+pnTag+'>';
   const ALT={Outfit:['Calibri','swiss'],'Plus Jakarta Sans':['Calibri','swiss'],Gelasio:['Georgia','roman'],Cardo:['Palatino Linotype','roman'],'Crimson Text':['Garamond','roman']};
   const ft=[fam,tfam].filter((x,i,a)=>x&&a.indexOf(x)===i).map(n=>{const a=ALT[n];return a?'<w:font w:name="'+XE(n)+'"><w:altName w:val="'+a[0]+'"/><w:family w:val="'+a[1]+'"/></w:font>':''}).join('');
   return zip([
-    {name:'[Content_Types].xml',data:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/><Override PartName="/word/'+(md==='script'?'header1':'footer1')+'.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.'+(md==='script'?'header':'footer')+'+xml"/></Types>'},
+    {name:'[Content_Types].xml',data:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/><Override PartName="/word/'+'footer1'+'.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.'+'footer'+'+xml"/></Types>'},
     {name:'_rels/.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
-    {name:'word/_rels/document.xml.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/'+(md==='script'?'header':'footer')+'" Target="'+(md==='script'?'header1':'footer1')+'.xml"/></Relationships>'},
+    {name:'word/_rels/document.xml.rels',data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/'+'footer'+'" Target="'+'footer1'+'.xml"/></Relationships>'},
     {name:'word/styles.xml',data:H+'<w:styles '+W+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="'+XE(fam)+'" w:hAnsi="'+XE(fam)+'" w:cs="'+XE(fam)+'"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>'},
-    {name:'word/'+(md==='script'?'header1':'footer1')+'.xml',data:pnXml},
+    {name:'word/'+'footer1'+'.xml',data:pnXml},
     {name:'word/fontTable.xml',data:H+'<w:fonts '+W+'>'+ft+'</w:fonts>'},
     {name:'word/document.xml',data:H+'<w:document '+W+' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+out.join('')+'<w:sectPr>'+pnRef+'<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>'}
   ]);
@@ -833,9 +761,9 @@ async function saveOut(blob,name,type,ext,desc){
 }
 async function doDocx(){
   clearTimeout(t);save();
-  const first=mode==='script'?'Courier New':P.f.split(',')[0].replace(/['"]/g,'').trim();
+  const first=P.f.split(',')[0].replace(/['"]/g,'').trim();
   const tfirst=P.tf.split(',')[0].replace(/['"]/g,'').trim();
-  const blob=buildDocx(ed,title.value.trim(),mode,!!P.dbl,/system-ui/.test(first)?'Calibri':first,tfirst);
+  const blob=buildDocx(ed,title.value.trim(),mode,false,/system-ui/.test(first)?'Calibri':first,tfirst);
   try{await saveOut(blob,slug()+'.docx',blob.type,'.docx','Word document');st.textContent='Word file ready'}
   catch(e){if(e&&e.name==='AbortError')return;st.textContent='Could not save: storage full or blocked'}
 }
@@ -845,9 +773,11 @@ function doPdf(){
   addEventListener('afterprint',back);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{print();setTimeout(back,3000)},50))
 }
 $('#exp').addEventListener('change',e=>{const v=e.target.value;e.target.selectedIndex=0;v==='pdf'?doPdf():doDocx()});
-const sp=$('#splash');
-function hideSplash(){sp.classList.add('out');setTimeout(()=>sp.remove(),500)}
-try{if(sessionStorage.getItem('afrowriter:splash'))sp.remove();else{sessionStorage.setItem('afrowriter:splash','1');setTimeout(hideSplash,2300);sp.onclick=hideSplash}}catch(e){setTimeout(hideSplash,2300)}
+/* Splash: 1s Creative Foundation Software, then 1.5s AfroWriter. Once per session. */
+const sp=$('#splash'),cfs=$('#cfs');
+function fadeOut(el){if(!el)return;el.classList.add('out');setTimeout(()=>el.remove(),400)}
+function skipSplash(){fadeOut(cfs);fadeOut(sp)}
+try{if(sessionStorage.getItem('afrowriter:splash')){cfs.remove();sp.remove()}else{sessionStorage.setItem('afrowriter:splash','1');setTimeout(()=>fadeOut(cfs),1000);setTimeout(()=>fadeOut(sp),2500);sp.onclick=skipSplash;cfs.onclick=skipSplash}}catch(e){setTimeout(()=>fadeOut(cfs),1000);setTimeout(()=>fadeOut(sp),2500)}
 /* ---------- Launch: straight to the mode screen ---------- */
 function lastDoc(){
   const full=i=>{const d=lib.docs[i];return !!((d.t||'').trim()||(d.h||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim())};
@@ -881,26 +811,6 @@ $('#picker').addEventListener('click',e=>{
 });
 function restoreSel(){ed.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}}
 $('#list').addEventListener('change',e=>{const s=e.target;restoreSel();document.execCommand(s.value,false,null);s.selectedIndex=0;queue()});
-$('#case').addEventListener('change',e=>{const s=e.target,kind=s.value;s.selectedIndex=0;restoreSel();
-  const sel=getSelection();
-  if(!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode)){st.textContent='Select some text first';return}
-  const r=sel.getRangeAt(0).cloneRange(),cn=r.commonAncestorContainer,root=cn.nodeType===3?cn.parentNode:cn;
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),segs=[];
-  for(let n=w.nextNode();n;n=w.nextNode()){
-    if(!r.intersectsNode(n))continue;
-    const a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.nodeValue.length;
-    if(b>a)segs.push([n,a,b]);
-  }
-  const cap=x=>x.replace(/(^|[\s(\[\u201C"\-])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase());
-  for(let k=segs.length-1;k>=0;k--){
-    const [n,a,b]=segs[k],full=n.nodeValue,old=full.slice(a,b);
-    const nw=kind==='up'?old.toUpperCase():kind==='lo'?old.toLowerCase():cap(full).slice(a,b);
-    if(nw===old)continue;
-    const rr=document.createRange();rr.setStart(n,a);rr.setEnd(n,b);sel.removeAllRanges();sel.addRange(rr);
-    document.execCommand('insertText',false,nw);
-  }
-  queue();
-});
 const ebtn=$('#editbtn');
 function setBar(o){document.body.classList.toggle('tb-open',o);ebtn.setAttribute('aria-expanded',o);if(!o)setMore(false)}
 function setMore(o){document.body.classList.toggle('more-open',o);$('#morebtn').setAttribute('aria-expanded',o)}
@@ -929,7 +839,6 @@ $('#mood').addEventListener('change',e=>{const s=e.target,v=s.value;s.selectedIn
   const m=document.createElement('span');m.className='mood';m.textContent=' '+v;jd.append(m);queue()});
 function insertSection(v){restoreSel();document.execCommand('insertHTML',false,'<div class="sec">'+esc(trs(v))+'</div><div><br></div>');queue()}
 $('#sec').addEventListener('change',e=>{const v=e.target.value;e.target.selectedIndex=0;insertSection(v)});
-$('#thesisbox').addEventListener('input',queue);
 
 /* ---------- Typing helpers: auto-correct, and clean new lines after labels ---------- */
 function blockOf(r){let n=r.startContainer;if(n===ed)return null;while(n&&n.parentNode!==ed)n=n.parentNode;return n}
@@ -940,15 +849,7 @@ ed.addEventListener('beforeinput',e=>{
     e.preventDefault();const nx=document.createElement('div');nx.innerHTML='<br>';b.after(nx);
     const rr=document.createRange();rr.setStart(nx,0);rr.collapse(true);sel.removeAllRanges();sel.addRange(rr);queue();return
   }
-  if(mode==='script'&&e.inputType==='insertParagraph'&&b){
-    const t=(String(b.className).match(/s-(\w)/)||[0,'a'])[1],rr=document.createRange();rr.selectNodeContents(b);rr.setStart(r.startContainer,r.startOffset);
-    if(rr.toString()===''){
-      e.preventDefault();const empty=!(b.textContent||'').trim(),nx=document.createElement('div');
-      nx.className='s-'+(empty?'a':({h:'a',c:'d',p:'d',d:'a',a:'a',t:'h'}[t]));nx.innerHTML='<br>';b.after(nx);
-      const r2=document.createRange();r2.setStart(nx,0);r2.collapse(true);sel.removeAllRanges();sel.addRange(r2);queue();return
-    }
-  }
-  if(!P.auto||(mode!=='prose'&&mode!=='essay')||e.inputType!=='insertText'||!e.data||e.data.length!==1)return;
+  if(!P.auto||mode!=='prose'||e.inputType!=='insertText'||!e.data||e.data.length!==1)return;
   let pre='';if(b){const rr=document.createRange();rr.setStart(b,0);rr.setEnd(r.startContainer,r.startOffset);pre=rr.toString()}
   const ch=e.data;let out=null,del=0;
   if(ch==='"')out=(!pre||/[\s(\[\u2014\u2013-]$/.test(pre))?'\u201C':'\u201D';
@@ -958,26 +859,6 @@ ed.addEventListener('beforeinput',e=>{
   else if(ch!==ch.toUpperCase()&&/\p{L}/u.test(ch)&&(pre===''||/^[\u201C\u2018("'\[]+$/.test(pre)||/[.!?]["\u201D')\]]*\s+$/.test(pre))&&!/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|Prof)\.\s+$/i.test(pre))out=ch.toUpperCase();
   if(out==null)return;
   e.preventDefault();for(let k=0;k<del;k++)document.execCommand('delete');document.execCommand('insertText',false,out);
-});
-
-/* ---------- Script line types ---------- */
-function curBlock(){
-  const s=getSelection();if(!s.rangeCount)return null;let n=s.anchorNode;if(n!==ed&&!ed.contains(n))return null;
-  if(n===ed)n=ed.childNodes[s.anchorOffset]||ed.lastChild;
-  while(n&&n.parentNode!==ed)n=n.parentNode;
-  if(n&&n.nodeType===3){const d=document.createElement('div');n.replaceWith(d);d.append(n);return d}
-  return n
-}
-function setLine(v){
-  restoreSel();let b=curBlock();
-  if(!b){ed.innerHTML='<div><br></div>';b=ed.firstChild;const r=document.createRange();r.setStart(b,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r)}
-  b.className='s-'+v;$('#elem').value=v;queue();
-}
-$('#elem').addEventListener('change',e=>setLine(e.target.value));
-document.addEventListener('selectionchange',()=>{
-  if(mode!=='script')return;const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return;
-  let n=s.anchorNode;while(n&&n.parentNode!==ed)n=n.parentNode;
-  const m=n&&n.className&&String(n.className).match(/s-(\w)/);$('#elem').value=m?m[1]:'';
 });
 
 /* ---------- Find and replace ---------- */
@@ -1011,7 +892,7 @@ $('#findbar').addEventListener('click',e=>{
 
 /* ---------- Backup and restore: one .afw file, kept wherever you like ---------- */
 const fnv=s=>{let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)};
-const ALLOWED=new Set(['DIV','P','BR','B','STRONG','I','EM','U','SPAN','H1','H2','H3','H4','UL','OL','LI']),CLS=/^(jd|sec|sb|ref|mood|s-[hacdpt])$/;
+const ALLOWED=new Set(['DIV','P','BR','B','STRONG','I','EM','U','SPAN','H1','H2','H3','H4','UL','OL','LI']),CLS=/^(jd|sec|sb|mood)$/;
 function cleanNode(n){
   [...n.childNodes].forEach(c=>{
     if(c.nodeType===3)return;
@@ -1026,12 +907,11 @@ function cleanNode(n){
   })
 }
 function cleanHtml(s){const x=document.createElement('template');x.innerHTML=s;cleanNode(x.content);return x.innerHTML}
-const MODES=['prose','poem','lyrics','essay','journal','script'];
+
 function sanitizeDoc(r){
   if(!r||typeof r!=='object')return null;
   const str=(x,m)=>typeof x==='string'?x.slice(0,m):'';
-  const refs=Array.isArray(r.r)?r.r.slice(0,500).filter(x=>x&&typeof x==='object').map(x=>({k:str(x.k,12),a:str(x.a,300),y:str(x.y,12),t:str(x.t,400),s:str(x.s,300),d:str(x.d,100),u:str(x.u,500)})):[];
-  return{t:str(r.t,300),h:cleanHtml(str(r.h,5e6)),m:MODES.includes(r.m)?r.m:'prose',g:Math.max(0,parseInt(r.g)||0),s:r.s==='final'?'final':'draft',r:refs,o:str(r.o,20000),at:Number(r.at)||Date.now()}
+  return{t:str(r.t,300),h:cleanHtml(str(r.h,5e6)),m:MODES.includes(r.m)?r.m:'prose',s:r.s==='final'?'final':'draft',at:Number(r.at)||Date.now()}
 }
 function bkInfo(msg){$('#bkinfo').textContent=msg||('Stored only on this device. '+(P.lastBackup?'Last backup '+ago(P.lastBackup)+'.':'No backup yet.'))}
 function buildBackup(){
@@ -1102,39 +982,10 @@ async function renderRecover(body){
     }
   }
 }
-function typewriterScroll(){
-  if(!P.tw)return;const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return;
-  const r=s.getRangeAt(0).cloneRange();let rc=r.getClientRects()[0];
-  if(!rc){const n=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;rc=n&&n.getBoundingClientRect()}
-  if(!rc)return;const m=$('main'),mr=m.getBoundingClientRect();m.scrollTop+=rc.top-(mr.top+mr.height*0.42)
-}
-ed.addEventListener('input',()=>requestAnimationFrame(typewriterScroll));
-document.addEventListener('selectionchange',()=>{if(P.tw&&document.activeElement===ed)requestAnimationFrame(typewriterScroll)});
 const typingOn=()=>document.body.classList.toggle('typing',[ed,title].includes(document.activeElement));
 addEventListener('focusin',typingOn);addEventListener('focusout',()=>setTimeout(typingOn,80));
 
-/* ---------- Goals: today, session, streak, last 7 days, and a finish estimate ---------- */
-function dayKey(off){const d=new Date();d.setDate(d.getDate()-off);return iso(d)}
-function streakNow(){let s=0,o=(stats.days[dayKey(0)]||0)>0?0:1;while((stats.days[dayKey(o)]||0)>0){s++;o++}return s}
-function renderGoals(body){
-  const today=stats.days[dayKey(0)]||0,g=stats.goal||500,pct=Math.min(100,Math.round(today/g*100));
-  const last=[...Array(7)].map((_,i)=>({k:dayKey(6-i),n:stats.days[dayKey(6-i)]||0}));
-  const max=Math.max(g,...last.map(x=>x.n),1),week=last.reduce((a,x)=>a+x.n,0),act=last.filter(x=>x.n>0).length,avg=act?Math.round(week/act):0;
-  const best=Math.max(0,...Object.values(stats.days)),now=(ed.innerText.trim().match(/\S+/g)||[]).length,left=Math.max(0,goal-now);
-  let piece='';
-  if(goal){const pp=Math.min(100,Math.round(now/goal*100)),dd=Math.ceil(left/(avg||1));piece='<div class="sh">This piece</div><div>'+now+' of '+goal+' words ('+pp+'%)</div><div class="gbar"><i style="width:'+pp+'%"></i></div><div class="note">'+(left===0?'You have reached your goal.':avg?'At your average of '+avg+' words a day, about '+dd+(dd===1?' day':' days')+' to go.':'Write on a few days and an estimate will appear here.')+'</div>'}
-  else piece='<div class="sh">This piece</div><div class="note">'+now+' words so far. Set a piece goal to see progress and an estimate.</div>';
-  body.innerHTML='<div class="sh">Today</div><div>'+today+' of '+g+' words ('+pct+'%)</div><div class="gbar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="gstat"><div><b>'+session+'</b>this session</div><div><b>'+streakNow()+'</b>day streak</div><div><b>'+best+'</b>best day</div></div>'+
-    '<div class="sh">Last 7 days \u00b7 '+week+' words'+(avg?' \u00b7 about '+avg+' on days you write':'')+'</div>'+
-    '<div class="gweek">'+last.map((x,i)=>'<div'+(i===6?' class="today"':'')+'><i style="height:'+Math.max(3,Math.round(x.n/max*70))+'px"></i>'+new Date(x.k+'T00:00').toLocaleDateString([],{weekday:'narrow'})+'</div>').join('')+'</div>'+
-    piece+'<div style="display:flex;gap:8px;margin-top:12px"><button class="rb" id="gset" style="flex:1">Daily goal</button><button class="rb ghost" id="gpiece" style="flex:1">Piece goal</button></div>';
-  body.onclick=e=>{
-    if(e.target.id==='gset'){const v=prompt('Daily word goal',stats.goal||500);if(v!==null){stats.goal=Math.max(10,parseInt(v)||500);statsDirty=true;flush().catch(()=>{});renderGoals(body)}}
-    if(e.target.id==='gpiece'){const v=prompt(trs('Word goal (0 to clear)'),goal||'1000');if(v!==null){goal=Math.max(0,parseInt(v)||0);words();queue();renderGoals(body)}}
-  }
-}
-/* ---------- Snippets: structures for songs, essays, stories and sermons ---------- */
+/* ---------- Song shapes ---------- */
 const SNIP={
   song:{label:'Song',kind:'sec',items:[
     ['Verse and chorus',['Verse 1','Chorus','Verse 2','Chorus','Bridge','Chorus']],
@@ -1142,37 +993,21 @@ const SNIP={
     ['Verse driven (AABA)',['Verse 1','Verse 2','Bridge','Verse 3']],
     ['Praise song',['Verse 1','Refrain','Verse 2','Refrain','Verse 3','Refrain']],
     ['Rap or spoken word',['Intro','Verse 1','Hook','Verse 2','Hook','Verse 3','Hook','Outro']]]},
-  essay:{label:'Essay',kind:'h2',items:[
-    ['Standard',['Introduction','Body 1','Body 2','Body 3','Conclusion']],
-    ['Argumentative',['Introduction and thesis','Background','Argument 1','Argument 2','Counter-argument and reply','Conclusion']],
-    ['Compare and contrast',['Introduction','Subject A','Subject B','Similarities','Differences','Conclusion']],
-    ['Problem and solution',['Introduction','The problem','Causes','Proposed solution','Expected results','Conclusion']]]},
-  story:{label:'Story',kind:'h2',items:[
-    ['Three acts',['Act I: Setup','Act II: Confrontation','Act III: Resolution']],
-    ['Hero\u2019s journey (short)',['The ordinary world','The call','The trials','The crisis','The return']],
-    ['Freytag\u2019s pyramid',['Exposition','Rising action','Climax','Falling action','Resolution']],
-    ['Short story beats',['Opening image','Inciting moment','The turn','Climax','Closing image']]]},
-  sermon:{label:'Sermon',kind:'h2',items:[
-    ['Expository',['Introduction','The text','Explanation','Illustration','Application','Conclusion and call']],
-    ['Topical',['Introduction','The question','Foundation in Scripture','Key points','Application','Closing']],
-    ['Three points',['Opening','Point 1','Point 2','Point 3','Closing and invitation']]]}
+
 };
-let snipCat=null;
 function renderSnip(body){
-  const cat=snipCat||({lyrics:'song',essay:'essay'}[mode]||'story'),S=SNIP[cat];
-  body.innerHTML='<div class="seg">'+Object.keys(SNIP).map(k=>'<button data-sc="'+k+'" class="'+(k===cat?'on':'')+'">'+SNIP[k].label+'</button>').join('')+'</div>'+
-    S.items.map((it,i)=>'<button data-u class="tocr" data-si="'+i+'"><b>'+esc(it[0])+'</b><br><small style="color:var(--mute);font-weight:400">'+esc(it[1].join(' \u00b7 '))+'</small></button>').join('')+
+  const S=SNIP.song;
+  body.innerHTML=S.items.map((it,i)=>'<button data-u class="tocr" data-si="'+i+'"><b>'+esc(it[0])+'</b><br><small style="color:var(--mute);font-weight:400">'+esc(it[1].join(' \u00b7 '))+'</small></button>').join('')+
     '<div class="note">Tap a structure to add its sections where your cursor is.</div>';
   body.onclick=e=>{
-    const sc=e.target.closest('[data-sc]'),si=e.target.closest('[data-si]');
-    if(sc){snipCat=sc.dataset.sc;renderSnip(body);return}
+    const si=e.target.closest('[data-si]');
     if(si){
       const it=S.items[+si.dataset.si],html=it[1].map(n=>S.kind==='sec'?'<div class="sec">'+esc(n)+'</div><div><br></div>':'<h2>'+esc(n)+'</h2><div><br></div>').join('');
       closeSide();restoreSel();document.execCommand('insertHTML',false,html);queue()
     }
   }
 }
-$('#count').onclick=()=>openSide('goals');$('#saved').onclick=()=>openSide('recover');
+$('#saved').onclick=()=>openSide('recover');
 let sideKind=null;
 function closeSide(){$('#side').hidden=true;sideKind=null}
 $('#sideclose').onclick=closeSide;
@@ -1190,44 +1025,21 @@ document.addEventListener('keydown',e=>{
   if(mod&&k==='s'){e.preventDefault();clearTimeout(t);save();return}
   if(mod&&k==='f'){e.preventDefault();$('#findbar').hidden=false;$('#fq').focus();$('#fq').select()}
 });
-/* Script mode: Tab and Shift+Tab walk through the line types */
-ed.addEventListener('keydown',e=>{
-  if(mode!=='script'||e.key!=='Tab'||e.ctrlKey||e.metaKey||e.altKey)return;
-  e.preventDefault();const b=curBlock();if(!b)return;
-  const order=['h','a','c','d','p','t'],cur=(String(b.className).match(/s-(\w)/)||[0,'a'])[1];
-  const n=order[(order.indexOf(cur)+(e.shiftKey?order.length-1:1))%order.length];
-  b.className='s-'+n;$('#elem').value=n;queue()
-});
 function openSide(k){sideKind=k;$('#side').hidden=false;renderSide()}
 const jump=el=>{closeSide();el.scrollIntoView({block:'start',behavior:'smooth'})};
 function sylEN(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;if(!/[td]ed$/.test(w))w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'');w=w.replace(/^y/,'');const m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1}
 const sylSN=w=>(w.toLowerCase().match(/[aeiou]/g)||[]).length;
 const sylOf=line=>(line.match(/[\p{L}']+/gu)||[]).reduce((a,w)=>a+(P.lang==='en'?sylEN(w):sylSN(w)),0);
-const sname=x=>x.split(',')[0].trim();
-function auth(a){const p=a.split(';').map(x=>x.trim()).filter(Boolean);if(p.length<2)return p[0]||'';return P.cs==='apa'?p.slice(0,-1).join(', ')+', & '+p[p.length-1]:p.slice(0,-1).join(', ')+' '+trs('and')+' '+p[p.length-1]}
-function citeOf(r){const p=r.a.split(';').map(x=>x.trim()).filter(Boolean);const n=p.length>2?sname(p[0])+' '+trs('et al.'):p.length===2?sname(p[0])+(P.cs==='apa'?' & ':' '+trs('and')+' ')+sname(p[1]):sname(p[0]||trs('Anon'));return '('+n+(P.cs==='apa'?', ':' ')+(r.y||trs('n.d.'))+')'}
-function refHtml(r){
-  const A=esc(auth(r.a)||trs('Anon')),y=esc(r.y||trs('n.d.')),T=esc(r.t),S=esc(r.s||''),I=x=>'<i>'+x+'</i>',U=esc(r.u||''),
-    head=P.cs==='apa'?A+' ('+y+'). ':A+' '+y+'. ';
-  if(r.k==='article')return head+(P.cs==='apa'?T+'. ':'\u2018'+T+'\u2019, ')+I(S)+(r.d?', '+esc(r.d):'')+'.';
-  if(r.k==='web')return head+I(T)+'. '+(S?S+'. ':'')+(P.cs==='apa'?U:trs('Available at:')+' '+U+' ('+trs('Accessed:')+' '+new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+').');
-  return head+I(T)+'. '+S+'.';
-}
 function renderSide(){
   const body=$('#sidebody');
-  const T={toc:'Contents',syl:'Syllables',refs:'References',entries:'Journal entries',scenes:'Scenes',recover:'Recovery',goals:'Goals',snip:'Snippets'}[sideKind];
+  const T={toc:'Contents',syl:'Syllables',entries:'Journal entries',recover:'Recovery',snip:'Song shapes'}[sideKind];
   $('#sidetitle').textContent=T;
   if(sideKind==='toc'){
     const hs=[...ed.querySelectorAll('h1,h2,h3,h4')];
     body.innerHTML=hs.length?hs.map((x,i)=>'<button data-u class="tocr l'+x.tagName[1]+'" data-i="'+i+'">'+esc(x.textContent||trs('(empty heading)'))+'</button>').join(''):'<div class="note">No headings yet. Use Styles to add Heading 1 to 4 and they will appear here.</div>';
     body.onclick=e=>{const b=e.target.closest('.tocr');if(b)jump(hs[+b.dataset.i])};
-  }else if(sideKind==='goals'){renderGoals(body);
   }else if(sideKind==='snip'){renderSnip(body);
   }else if(sideKind==='recover'){renderRecover(body);
-  }else if(sideKind==='scenes'){
-    const ss=[...ed.querySelectorAll('.s-h')].filter(x=>x.textContent.trim());
-    body.innerHTML=ss.length?ss.map((x,i)=>'<button data-u class="tocr" data-i="'+i+'">'+(i+1)+'. '+esc(x.textContent.trim().toUpperCase())+'</button>').join(''):'<div class="note">No scenes yet. Set a line to Scene Heading, like INT. KITCHEN - DAY.</div>';
-    body.onclick=e=>{const b=e.target.closest('.tocr');if(b)jump(ss[+b.dataset.i])};
   }else if(sideKind==='entries'){
     const js=[...ed.querySelectorAll('.jd')];
     body.innerHTML=js.length?js.map((x,i)=>'<button data-u class="tocr" data-i="'+i+'">'+esc(x.textContent)+'</button>').join(''):'<div class="note">No entries yet. Tap Today to add one.</div>';
@@ -1241,20 +1053,6 @@ function renderSide(){
     if(!any)html+='<div class="note">Write a few lines and their syllable counts will show here.</div>';
     body.innerHTML=html+'<div class="note">Counts are estimates. English uses common spelling rules; By vowels counts every vowel as one beat.</div>';
     body.onclick=e=>{const b=e.target.closest('[data-lang]');if(b){P.lang=b.dataset.lang;apply();renderSide()}};
-  }else if(sideKind==='refs'){
-    const rows=refs.map((r,i)=>'<div class="rr"><span data-u>'+esc(citeOf(r))+' \u2013 '+esc(r.t)+'</span><button data-cite="'+i+'">Cite</button><button data-del="'+i+'" aria-label="Remove">&times;</button></div>').join('');
-    body.innerHTML='<div class="seg"><button data-cs="apa" class="'+(P.cs==='apa'?'on':'')+'">APA 7</button><button data-cs="harvard" class="'+(P.cs==='harvard'?'on':'')+'">Harvard</button></div>'+
-      '<div class="rf"><select id="rt"><option value="book">Book</option><option value="article">Journal article</option><option value="web">Website</option></select><input id="ra" placeholder="Author(s): Surname, I.; Surname, I."><input id="ry" placeholder="Year"><input id="rtl" placeholder="Title"><input id="rs" placeholder="Publisher, journal or website name"><input id="rd" placeholder="Volume(issue), pages (articles)"><input id="ru" placeholder="Link (websites)"><button id="radd" class="rb">Add source</button></div>'+
-      '<div class="sh">Your sources</div>'+(rows||'<div class="note">No sources yet.</div>')+(refs.length?'<button id="rins" class="rb ghost">Insert reference list at cursor</button>':'');
-    body.onclick=e=>{
-      const t=e.target;
-      if(t.dataset.cs){P.cs=t.dataset.cs;apply();renderSide();return}
-      if(t.id==='radd'){const g=id=>$('#'+id).value.trim(),r={k:g('rt'),a:g('ra'),y:g('ry'),t:g('rtl'),s:g('rs'),d:g('rd'),u:g('ru')};if(!r.t||!r.a){st.textContent='Add an author and a title';return}refs.push(r);queue();renderSide();return}
-      if(t.dataset.del){refs.splice(+t.dataset.del,1);queue();renderSide();return}
-      if(t.dataset.cite){const c=citeOf(refs[+t.dataset.cite]);closeSide();restoreSel();document.execCommand('insertText',false,c);queue();return}
-      if(t.id==='rins'){const list=[...refs].sort((x,y)=>(auth(x.a)).localeCompare(auth(y.a)));closeSide();restoreSel();
-        document.execCommand('insertHTML',false,'<h2>'+esc(trs('References'))+'</h2>'+list.map(r=>'<div class="ref">'+refHtml(r)+'</div>').join('')+'<div><br></div>');queue()}
-    };
   }
 }
 if(P.ui&&P.ui!=='en')setUI(P.ui);
@@ -1274,7 +1072,7 @@ if('serviceWorker' in navigator){
     if(a!==ed&&a!==title){save();location.reload()}
   });
 }
-})().catch(e=>{console.error('AfroWriter failed to start',e);const s=document.getElementById('splash');if(s)s.remove()});
+})().catch(e=>{console.error('AfroWriter failed to start',e);['cfs','splash'].forEach(i=>{const s=document.getElementById(i);if(s)s.remove()})});
 </script>
 </body>
 </html>
